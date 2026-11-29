@@ -67,5 +67,5 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/spaceship-scene.svg" width="100%" alt="Spaceship flying past asteroids" />
+  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/profile-3d-contrib/profile-night-green.svg" width="100%" alt="3D contribution graph" />
 </p>
