@@ -15,9 +15,7 @@
 
 ## 🌐 Connect with Me
 
-[![LinkedIn](https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg)](https://www.linkedin.com/in/raghav-sharma-rs007) [![LeetCode](https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg)](https://www.leetcode.com/)
-
-[![Ravero.in](https://img.shields.io/badge/ravero.in-0ea5e9?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.in) [![Ravero.org](https://img.shields.io/badge/ravero.org-6366f1?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.org)
+[![Ravero.in](https://img.shields.io/badge/ravero.in-0ea5e9?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.in) [![Ravero.org](https://img.shields.io/badge/ravero.org-6366f1?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.org) [![Email](https://img.shields.io/badge/raghav007ff@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:raghav007ff@gmail.com)
 
 ## ⚡ Tech Stack
 
