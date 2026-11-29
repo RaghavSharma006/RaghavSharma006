@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://svs.gsfc.nasa.gov/vis/a010000/a014100/a014132/BHW_Supermassive_Black_Hole_Simulation.gif" width="100%" alt="NASA simulation of two supermassive black holes" />
+  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/starfield-banner.svg" width="100%" alt="Raghav Sharma — starfield banner" />
 </p>
 
 <p align="center">
