@@ -66,4 +66,6 @@
   <img src="https://komarev.com/ghpvc/?username=RaghavSharma006&color=brightgreen" alt="Profile Views" />
 </p>
 
-![github-snake](https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/output/github-snake.svg)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/spaceship-scene.svg" width="100%" alt="Spaceship flying past asteroids" />
+</p>
