@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:000000,50:0f0c29,100:302b63&height=200&section=header&text=Raghav%20Sharma&fontSize=48&fontColor=ffffff" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:000000,50:0f0c29,100:302b63&height=200&section=header&text=Raghav%20Sharma&fontSize=48&fontColor=ffffff&animation=twinkling" width="100%"/>
 
 <p align="center">
   <img src="https://github.com/RaghavSharma006.png" width="150" style="border-radius: 50%" alt="Raghav Sharma" />
