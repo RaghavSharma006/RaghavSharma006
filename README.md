@@ -1,14 +1,14 @@
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:000000,50:0f0c29,100:302b63&height=200&section=header&text=Raghav%20Sharma&fontSize=48&fontColor=ffffff&animation=twinkling" width="100%"/>
-
 <p align="center">
-  <img src="https://github.com/RaghavSharma006.png" width="150" style="border-radius: 50%" alt="Raghav Sharma" />
+  <img src="https://svs.gsfc.nasa.gov/vis/a010000/a014100/a014132/BHW_Supermassive_Black_Hole_Simulation.gif" width="100%" alt="NASA simulation of two supermassive black holes" />
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=26&pause=1000&color=58A6FF&center=true&vCenter=true&width=600&lines=Hi,+I'm+Raghav+Sharma;Java+Developer;Building+Boli+Khata;Exploring+black+holes;Always+learning" alt="Typing SVG" />
+  <img src="https://github.com/RaghavSharma006.png" width="220" style="border-radius: 50%" alt="Raghav Sharma" />
 </p>
 
-## 🚀 Raghav Sharma
+<h1 align="center">Raghav Sharma</h1>
+
+<p align="center">Exploring black holes · Building in public</p>
 
 ### 🌌 Developer | Tech Explorer
 
