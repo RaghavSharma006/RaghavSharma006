@@ -13,6 +13,7 @@
 ### 🌌 Developer | Tech Explorer
 
 - 🎓 **B.E. Computer Science**, Chandigarh University
+- 🌐 **Portfolio:** [ravero.in](https://ravero.in)
 - 🎙️ Building **Boli Khata** — voice-first bookkeeping for kirana shops (HackOS × Wispr Flow Round 2)
 - 🧠 Projects: **NeuralCore** (neural network framework from scratch in Java) · **MandelBrot Atlas** · **PolyCrypt**
 - 🏨 **CasaFlow** — hotel operations platform, live at [casaflow.tech](https://casaflow.tech)
@@ -30,8 +31,10 @@
 | **[Boli Khata](https://github.com/RaghavSharma006/boli-khata)** | Voice-first bookkeeping for kirana shops — HackOS × Wispr Flow Round 2 | [![Stars](https://img.shields.io/github/stars/RaghavSharma006/boli-khata?style=social)](https://github.com/RaghavSharma006/boli-khata) |
 | **[CasaFlow](https://github.com/RaghavSharma006/CasaFlow)** | Hotel operations platform — front desk, housekeeping, maintenance, management. Live at [casaflow.tech](https://casaflow.tech) | [![Stars](https://img.shields.io/github/stars/RaghavSharma006/CasaFlow?style=social)](https://github.com/RaghavSharma006/CasaFlow) |
 | **[Lumaire](https://github.com/RaghavSharma006/lumaire)** | Firmware + Flutter app for Spectra 6 E-Ink photo frames | [![Stars](https://img.shields.io/github/stars/RaghavSharma006/lumaire?style=social)](https://github.com/RaghavSharma006/lumaire) |
+| **[LocalDrive](https://github.com/RaghavSharma006/LocalDrive)** | Standalone Windows app for mounting TeraBox as a virtual drive | [![Stars](https://img.shields.io/github/stars/RaghavSharma006/LocalDrive?style=social)](https://github.com/RaghavSharma006/LocalDrive) |
+| **[branchcraft](https://github.com/RaghavSharma006/branchcraft)** | Lightweight visual Git workspace with offline local Git, clone-free GitHub history, and portable MCP tools for AI agents. Live at [branchcraft-rho.vercel.app](https://branchcraft-rho.vercel.app) | [![Stars](https://img.shields.io/github/stars/RaghavSharma006/branchcraft?style=social)](https://github.com/RaghavSharma006/branchcraft) |
 | **[NeuralCore](https://github.com/RaghavSharma006/NeuralCore)** | Neural network framework from scratch in Core Java | [![Stars](https://img.shields.io/github/stars/RaghavSharma006/NeuralCore?style=social)](https://github.com/RaghavSharma006/NeuralCore) |
-| **[MandelBrot](https://github.com/RaghavSharma006/MandelBrot)** | Interactive Mandelbrot & Julia set explorer — live at [fractal-space-explorer.vercel.app](https://fractal-space-explorer.vercel.app) | [![Stars](https://img.shields.io/github/stars/RaghavSharma006/MandelBrot?style=social)](https://github.com/RaghavSharma006/MandelBrot) |
+| **[MandelBrot](https://github.com/RaghavSharma006/MandelBrot)** | Interactive Mandelbrot & Julia set explorer — live at [fractal.ravero.in](https://fractal.ravero.in) | [![Stars](https://img.shields.io/github/stars/RaghavSharma006/MandelBrot?style=social)](https://github.com/RaghavSharma006/MandelBrot) |
 | **[PolyCrypt](https://github.com/RaghavSharma006/PolyCrypt)** | Multi-key encryption web app using Lagrange interpolation | [![Stars](https://img.shields.io/github/stars/RaghavSharma006/PolyCrypt?style=social)](https://github.com/RaghavSharma006/PolyCrypt) |
 
 ⭐ If you like what I build, star a repo — it costs nothing and it genuinely helps my work get seen.
