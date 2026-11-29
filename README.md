@@ -1,64 +1,57 @@
-<h1 align="center">🚀 Raghav Sharma</h1>
-<h3 align="center">🌌 Passionate Developer | Tech Explorer</h3>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0ea5e9,100:6366f1&height=180&section=header&text=Raghav%20Sharma&fontSize=48&fontColor=ffffff" width="100%"/>
 
 <p align="center">
-  🌟 Working on <strong>Enable Learn</strong> • 📚 Mastering <strong>Java Core</strong>  
-  📩 <strong>Email:</strong> raghav007ff@gmail.com
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=26&pause=1000&color=58A6FF&center=true&vCenter=true&width=600&lines=Hi,+I'm+Raghav+Sharma;Java+Developer;Building+Boli+Khata;Neural+Networks+from+scratch;Always+learning" alt="Typing SVG" />
 </p>
-<br>
-<h2 align="center">🌐 Connect with Me</h2>
+
+## 🚀 Raghav Sharma
+
+### 🌌 Developer | Tech Explorer
+
+- 🎓 **B.E. Computer Science**, Chandigarh University
+- 🎙️ Building **Boli Khata** — voice-first bookkeeping for kirana shops (HackOS × Wispr Flow Round 2)
+- 🧠 Projects: **NeuralCore** (neural network framework from scratch in Java) · **MandelBrot Atlas** · **PolyCrypt**
+- 🌱 Currently exploring **Agentic AI** and **Prompt Engineering**
+- 📫 **Email:** raghav007ff@gmail.com
+
+## 🌐 Connect with Me
+
+[![LinkedIn](https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg)](https://www.linkedin.com/) [![LeetCode](https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg)](https://www.leetcode.com/)
+
+## ⚡ Tech Stack
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white)
+![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
+
+## 📊 GitHub Insights
+
 <p align="center">
-  <a href="https://linkedin.com/in/raghav-sharma-rs007" target="_blank">
-    <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="LinkedIn" height="40">
-  </a>
-  &nbsp;
-  <a href="https://www.leetcode.com/raghav_00789" target="_blank">
-    <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="LeetCode" height="40">
-  </a>
+  <img src="https://github-readme-stats.vercel.app/api?username=RaghavSharma006&show_icons=true&hide_border=true&theme=transparent" alt="GitHub Stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaghavSharma006&layout=compact&hide_border=true&theme=transparent" alt="Top Languages" />
 </p>
-<br>
-<h2 align="center">⚡ Tech Stack</h2>
 
-<table align="center">
-  <tr>
-    <td align="center"><b>Languages</b></td>
-    <td align="center"><b>Tools</b></td>
-    <td align="center"><b>Databases</b></td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="C" width="40">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++" width="40">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" width="40">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="HTML5" width="40">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="CSS3" width="40">
-    </td>
-    <td align="center">
-      <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" width="40">
-      <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="Postman" width="40">
-      <img src="https://raw.githubusercontent.com/detain/svg-logos/780f25886640cef088af994181646db2f6b1a3f8/svg/selenium-logo.svg" alt="Selenium" width="40">
-    </td>
-    <td align="center">
-      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="MySQL" width="40">
-    </td>
-  </tr>
-</table>
-<br>
-<h2 align="center">📊 GitHub Insights</h2>
-
-<p align="center" style="display: flex; justify-content: space-around;">
-  <img src="https://github-readme-stats.vercel.app/api?username=raghavsharma006&show_icons=true&hide_border=true&theme=transparent" alt="GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=raghavsharma006&layout=compact&hide_border=true&theme=transparent" alt="Top Languages" />
-</p>
-<h2 align="center">👀 Profile Views</h2>
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=raghavsharma006&color=brightgreen" alt="Profile Views">
+  <img src="https://streak-stats.demolab.com?user=RaghavSharma006&hide_border=true&theme=transparent" alt="GitHub Streak" />
 </p>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/output/github-snake.svg" />
-    <img alt="github-snake" src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/output/github-snake.svg" />
-  </picture>
-</div>
+<p align="center">
+  <img src="https://github-profile-trophy.vercel.app/?username=RaghavSharma006&no-frame=true&no-bg=true&margin-w=4" alt="GitHub Trophies" />
+</p>
+
+## 👀 Profile Views
+
+<p align="left">
+  <img src="https://komarev.com/ghpvc/?username=RaghavSharma006&color=brightgreen" alt="Profile Views" />
+</p>
+
+![github-snake](https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/output/github-snake.svg)
