@@ -11,11 +11,13 @@
 - 🎓 **B.E. Computer Science**, Chandigarh University
 - 🎙️ Building **Boli Khata** — voice-first bookkeeping for kirana shops (HackOS × Wispr Flow Round 2)
 - 🧠 Projects: **NeuralCore** (neural network framework from scratch in Java) · **MandelBrot Atlas** · **PolyCrypt**
+- 🏨 **CasaFlow** — hotel operations platform, live at [casaflow.tech](https://casaflow.tech)
+- 🖼️ **Lumaire** — firmware + Flutter app for Spectra 6 E-Ink photo frames
 - 📫 **Email:** raghav007ff@gmail.com
 
 ## 🌐 Connect with Me
 
-[![Ravero.in](https://img.shields.io/badge/ravero.in-0ea5e9?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.in) [![Ravero.org](https://img.shields.io/badge/ravero.org-6366f1?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.org) [![Email](https://img.shields.io/badge/raghav007ff@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:raghav007ff@gmail.com)
+[![Ravero.in](https://img.shields.io/badge/ravero.in-0ea5e9?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.in) [![Ravero.org](https://img.shields.io/badge/ravero.org-6366f1?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.org) [![Email](https://img.shields.io/badge/raghav007ff@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:raghav007ff@gmail.com) [![YouTube](https://img.shields.io/badge/Ravero.Creates-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Ravero.Creates)
 
 ## ⚡ Tech Stack
 
