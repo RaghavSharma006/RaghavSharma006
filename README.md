@@ -22,7 +22,7 @@
 
 ## 🌐 Connect with Me
 
-[![Ravero.in](https://img.shields.io/badge/ravero.in-0ea5e9?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.in) [![Ravero.org](https://img.shields.io/badge/ravero.org-6366f1?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.org) [![Email](https://img.shields.io/badge/raghav007ff@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:raghav007ff@gmail.com) [![YouTube](https://img.shields.io/badge/Ravero.Creates-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Ravero.Creates)
+[![Ravero.in](https://img.shields.io/badge/ravero.in-F97316?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.in) [![Ravero.org](https://img.shields.io/badge/ravero.org-F59E0B?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.org) [![Email](https://img.shields.io/badge/raghav007ff@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:raghav007ff@gmail.com) [![YouTube](https://img.shields.io/badge/Ravero.Creates-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Ravero.Creates)
 
 ## 🕳️ Featured Projects
 
@@ -52,16 +52,16 @@
 ## 📊 GitHub Insights
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=RaghavSharma006&show_icons=true&hide_border=true&theme=tokyonight" alt="GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaghavSharma006&layout=compact&hide_border=true&theme=tokyonight" alt="Top Languages" />
+  <img src="https://github-readme-stats.vercel.app/api?username=RaghavSharma006&show_icons=true&hide_border=true&theme=gruvbox" alt="GitHub Stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaghavSharma006&layout=compact&hide_border=true&theme=gruvbox" alt="Top Languages" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=RaghavSharma006&hide_border=true&theme=tokyonight" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=RaghavSharma006&hide_border=true&theme=gruvbox" alt="GitHub Streak" />
 </p>
 
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=RaghavSharma006&no-frame=true&no-bg=true&margin-w=4&theme=tokyonight" alt="GitHub Trophies" />
+  <img src="https://github-profile-trophy.vercel.app/?username=RaghavSharma006&no-frame=true&no-bg=true&margin-w=4&theme=gruvbox" alt="GitHub Trophies" />
 </p>
 
 ## 👀 Profile Views
