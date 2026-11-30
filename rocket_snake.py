@@ -1,35 +1,43 @@
 #!/usr/bin/env python3
-"""Rocket Snake: build an animated SVG of a rocket blasting through the
-user's GitHub contribution grid.
+"""Rocket Snake v2: build an animated SVG of a rocket blasting the user's
+GitHub contribution asteroids with bullets.
 
-Each contribution day is a small asteroid; a rocket flies a serpentine path
-through the whole grid and blasts each asteroid as it passes (white flash +
-fading ring, monochrome - no colour). Empty days are faint dots. Regenerates
-daily via .github/workflows/rocket-snake.yml. Stdlib only.
+The rocket glides along a lane under the grid, firing bullets straight UP
+each column; a bullet bursts every asteroid in its column as it passes.
+Each contribution day is a small grey asteroid (size by level 1-4); empty
+days are faint dots. Month labels sit above the columns (centred on each
+month's span, never colliding) and weekday labels (Mon/Wed/Fri) sit on the
+left, so any cell's month/day can be read off. Today's cell gets a dashed
+ring. Monochrome - no colour. Regenerates daily via
+.github/workflows/rocket-snake.yml. Stdlib only.
 
 Usage: python3 rocket_snake.py [--user USERNAME] [--out rocket-snake.svg]
 """
 import argparse
-import math
 import random
 import re
 import sys
 import urllib.request
+from collections import defaultdict
 from datetime import date
 
 CELL = 16          # asteroid cell size (px)
 GAP = 5            # gap between cells (px)
 PITCH = CELL + GAP
-MARGIN_X = 12
+MARGIN_LEFT = 34   # room for weekday labels
+MARGIN_RIGHT = 12
 MARGIN_TOP = 26    # room for month labels
-MARGIN_BOTTOM = 12
-ROCKET_SPEED = 170.0  # px per second along the path
+LANE_Y = MARGIN_TOP + 7 * PITCH + 30   # rocket lane centre
+DUR = 12.0         # loop length (seconds)
+BULLET_SPEED = 600.0  # px per second, straight up
+ROCKET_SCALE = 0.7
 
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rocket-snake/1.0"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rocket-snake/2.0"}
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 RADIUS = {1: 5.0, 2: 6.5, 3: 8.0, 4: 9.0}
+WEEKDAYS = {1: "Mon", 3: "Wed", 5: "Fri"}
 
 
 def fetch_cells(user):
@@ -56,9 +64,21 @@ def clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
+def _deduped(points):
+    """points: list of (time, value). Drop duplicate times, keep first."""
+    seen, vals, keys = set(), [], []
+    for t, v in points:
+        t = round(float(t), 4)
+        if t in seen:
+            continue
+        seen.add(t)
+        vals.append(v)
+        keys.append(f"{t:.4f}")
+    return ";".join(vals), ";".join(keys)
+
+
 def vanish_anim(f, dur):
-    """Opacity animation: asteroid stays visible until the rocket reaches it,
-    then vanishes and stays gone for the rest of the loop."""
+    """Asteroid stays visible until the bullet reaches it, then vanishes."""
     vf = clamp(f, 0.002, 0.997)
     vf2 = vf + 0.004
     if vf2 >= 1.0:
@@ -70,57 +90,60 @@ def vanish_anim(f, dur):
 
 
 def flash_anim(f, dur, peak="0.9"):
-    """Opacity animation: one flash per loop, centred on fraction f."""
+    """One flash per loop, centred on fraction f."""
     fa, fb = max(f - 0.006, 0.0), min(f + 0.012, 1.0)
-    pts = [(0.0, "0"), (fa, "0"), (f, peak), (fb, "0"), (1.0, "0")]
-    seen, vals, keys = set(), [], []
-    for t, v in pts:
-        t = round(t, 4)
-        if t in seen:
-            continue
-        seen.add(t)
-        vals.append(v)
-        keys.append(f"{t:.4f}")
-    return (f'<animate attributeName="opacity" values="{";".join(vals)}" '
-            f'keyTimes="{";".join(keys)}" dur="{dur:.1f}s" '
-            f'repeatCount="indefinite"/>')
+    values, keys = _deduped([(0.0, "0"), (fa, "0"), (f, peak),
+                             (fb, "0"), (1.0, "0")])
+    return (f'<animate attributeName="opacity" values="{values}" '
+            f'keyTimes="{keys}" dur="{dur:.1f}s" repeatCount="indefinite"/>')
+
+
+def window_anim(f0, f1, dur):
+    """Opacity 1 only while the bullet is flying, between f0 and f1."""
+    e = 0.002
+    values, keys = _deduped([(0.0, "0"), (f0, "0"), (f0 + e, "1"),
+                             (f1, "1"), (f1 + e, "0"), (1.0, "0")])
+    return (f'<animate attributeName="opacity" values="{values}" '
+            f'keyTimes="{keys}" dur="{dur:.1f}s" repeatCount="indefinite"/>')
 
 
 def build(user, out_path):
     cells = fetch_cells(user)
     ncols = max(c for c, _ in cells) + 1
-    width = MARGIN_X * 2 + ncols * PITCH
-    height = MARGIN_TOP + 7 * PITCH + MARGIN_BOTTOM
+    width = MARGIN_LEFT + ncols * PITCH + MARGIN_RIGHT
+    height = LANE_Y + 48
 
     def cx(col):
-        return MARGIN_X + col * PITCH + CELL / 2
+        return MARGIN_LEFT + col * PITCH + CELL / 2
 
     def cy(row):
         return MARGIN_TOP + row * PITCH + CELL / 2
 
-    # Serpentine path through every existing cell, column by column.
-    path_pts = []
-    for col in range(ncols):
-        rows = sorted(r for (c, r) in cells if c == col)
-        if col % 2 == 1:
-            rows = rows[::-1]
-        path_pts += [(cx(col), cy(r)) for r in rows]
-    path_d = "M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in path_pts)
+    # Rocket lane: starts a little before the first column, ends a little
+    # after the last, so the first/last shots are not at the loop edge.
+    lane_x0 = cx(0) - 40
+    lane_x1 = cx(ncols - 1) + 40
+    v_rocket = (lane_x1 - lane_x0) / DUR
+    nose_y = LANE_Y - 27  # bullet start height (rocket nose)
 
-    # Cumulative distance along the path, per point.
-    dists = [0.0]
-    for (x0, y0), (x1, y1) in zip(path_pts, path_pts[1:]):
-        dists.append(dists[-1] + math.hypot(x1 - x0, y1 - y0))
-    total = dists[-1]
-    dur = clamp(total / ROCKET_SPEED, 30.0, 90.0)
+    # Fire time per column, and blast time per asteroid.
+    def fire_time(col):
+        return (cx(col) - lane_x0) / v_rocket
 
-    # Blast fraction for each asteroid cell (keyed by its path index).
     blast = {}
-    for i, (x, y) in enumerate(path_pts):
-        col = round((x - MARGIN_X - CELL / 2) / PITCH)
-        row = round((y - MARGIN_TOP - CELL / 2) / PITCH)
-        if cells.get((col, row), (None, 0))[1] > 0:
-            blast[(col, row)] = dists[i] / total
+    bullets = {}
+    for col in range(ncols):
+        col_cells = [(r, cells[(col, r)]) for r in range(7)
+                     if (col, r) in cells and cells[(col, r)][1] > 0]
+        if not col_cells:
+            continue
+        t_fire = fire_time(col)
+        top_y = min(cy(r) for r, _ in col_cells)
+        t_end = t_fire + (nose_y - (top_y - 6)) / BULLET_SPEED
+        bullets[col] = (t_fire / DUR, t_end / DUR, top_y - 6 - nose_y)
+        for r, _ in col_cells:
+            t_blast = t_fire + (nose_y - cy(r)) / BULLET_SPEED
+            blast[(col, r)] = t_blast / DUR
 
     rnd = random.Random(7)
     p = []
@@ -139,22 +162,28 @@ def build(user, out_path):
                  f'<animate attributeName="opacity" values="0.1;0.7;0.1" '
                  f'dur="{sd}s" begin="{sb}s" repeatCount="indefinite"/></circle>')
 
-    # Month labels above the columns where the month changes.
-    prev_month = None
-    for col in range(ncols):
-        col_days = [(r, cells[(col, r)][0]) for r in range(7)
-                    if (col, r) in cells]
-        if not col_days:
+    # Month labels: centred on each month's column span, min 34px apart.
+    by_month = defaultdict(list)
+    for (col, _), (d, _) in cells.items():
+        by_month[(d.year, d.month)].append(col)
+    label_xs = []
+    for (yr, mo) in sorted(by_month):
+        cols = by_month[(yr, mo)]
+        x = (cx(min(cols)) + cx(max(cols))) / 2
+        if label_xs and x - label_xs[-1] < 34:
             continue
-        first = min(d for _, d in col_days)
-        if first.month != prev_month:
-            prev_month = first.month
-            p.append(f'<text x="{cx(col):.1f}" y="17" text-anchor="middle" '
-                     f'font-family="Segoe UI, Helvetica, Arial, sans-serif" '
-                     f'font-size="11" fill="#6b7280">'
-                     f'{MONTHS[first.month - 1]}</text>')
+        label_xs.append(x)
+        p.append(f'<text x="{x:.1f}" y="17" text-anchor="middle" '
+                 f'font-family="Segoe UI, Helvetica, Arial, sans-serif" '
+                 f'font-size="12" fill="#9ca3af">{MONTHS[mo - 1]}</text>')
 
-    # Empty days: faint dots. Contribution days: asteroids + blast effects.
+    # Weekday labels on the left.
+    for row, name in WEEKDAYS.items():
+        p.append(f'<text x="28" y="{cy(row) + 4:.1f}" text-anchor="end" '
+                 f'font-family="Segoe UI, Helvetica, Arial, sans-serif" '
+                 f'font-size="11" fill="#9ca3af">{name}</text>')
+
+    # Cells: empty days are faint dots, contribution days are asteroids.
     for (col, row), (_, level) in sorted(cells.items()):
         x, y = cx(col), cy(row)
         if level == 0:
@@ -162,7 +191,7 @@ def build(user, out_path):
             continue
         r = RADIUS[level]
         f = blast[(col, row)]
-        p.append(f'<g opacity="1">{vanish_anim(f, dur)}'
+        p.append(f'<g opacity="1">{vanish_anim(f, DUR)}'
                  f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#6b7280"/>'
                  f'<circle cx="{x - r * 0.3:.1f}" cy="{y - r * 0.25:.1f}" '
                  f'r="{r * 0.28:.1f}" fill="#4b5563"/>'
@@ -170,30 +199,50 @@ def build(user, out_path):
                  f'r="{r * 0.2:.1f}" fill="#4b5563"/>'
                  f'<circle cx="{x + r * 0.1:.1f}" cy="{y - r * 0.5:.1f}" '
                  f'r="{r * 0.15:.1f}" fill="#9ca3af"/></g>')
-        # Blast flash + fading ring at the moment the rocket arrives.
         p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r + 5:.1f}" '
-                 f'fill="#ffffff" opacity="0">{flash_anim(f, dur)}</circle>')
+                 f'fill="#ffffff" opacity="0">{flash_anim(f, DUR)}</circle>')
         p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r + 9:.1f}" '
                  f'fill="none" stroke="#e5e7eb" stroke-width="1.5" '
-                 f'opacity="0">{flash_anim(f, dur, peak="0.7")}</circle>')
+                 f'opacity="0">{flash_anim(f, DUR, peak="0.7")}</circle>')
 
-    # Rocket flying the serpentine path, firing as it goes.
-    p.append(f'''<g><animateMotion dur="{dur:.1f}s" repeatCount="indefinite" rotate="auto" path="{path_d}"/>
-<g transform="scale(0.8)">
+    # Dashed ring around today's cell (latest date in the data).
+    today_cell = max(cells.items(), key=lambda kv: kv[1][0])[0]
+    p.append(f'<circle cx="{cx(today_cell[0]):.1f}" '
+             f'cy="{cy(today_cell[1]):.1f}" r="11.5" fill="none" '
+             f'stroke="#ffffff" stroke-width="1" stroke-dasharray="3 3" '
+             f'opacity="0.6"/>')
+
+    # Bullets: one per column that has asteroids, flying straight up.
+    for col, (f0, f1, dy) in sorted(bullets.items()):
+        x = cx(col)
+        p.append(f'<g transform="translate({x:.1f} {nose_y:.1f})" '
+                 f'opacity="0">{window_anim(f0, f1, DUR)}'
+                 f'<g><animateTransform attributeName="transform" '
+                 f'type="translate" values="0 0;0 0;0 {dy:.1f};0 {dy:.1f}" '
+                 f'keyTimes="0;{f0:.4f};{f1:.4f};1" dur="{DUR:.1f}s" '
+                 f'repeatCount="indefinite"/>'
+                 f'<rect x="-2" y="-12" width="4" height="12" rx="2" '
+                 f'fill="#ffffff"/><circle r="3.5" fill="#ffffff" '
+                 f'opacity="0.85"/></g></g>')
+
+    # Rocket gliding along the lane, nose up, gentle up-down bob.
+    p.append(f'''<g><animateMotion dur="{DUR:.1f}s" repeatCount="indefinite" path="M {lane_x0:.1f} {LANE_Y} L {lane_x1:.1f} {LANE_Y}"/>
+<g><animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="1.2s" repeatCount="indefinite"/>
+<g transform="rotate(-90)"><g transform="scale({ROCKET_SCALE})">
 <path d="M -30 -4 L -52 0 L -30 4 Z" fill="#e5e7eb"><animate attributeName="opacity" values="0.4;1;0.4" dur="0.35s" repeatCount="indefinite"/></path>
 <path d="M -28 -7 L 12 -14 L 38 0 L 12 14 L -28 7 Z" fill="#f3f4f6"/>
 <path d="M -16 -7 L -30 -24 L -8 -9 Z" fill="#d1d5db"/>
 <path d="M -16 7 L -30 24 L -8 9 Z" fill="#d1d5db"/>
 <rect x="-32" y="-5" width="6" height="10" fill="#6b7280"/>
 <ellipse cx="10" cy="-3" rx="8" ry="4" fill="#9ca3af"/>
-</g></g>''')
+</g></g></g></g>''')
     p.append('</svg>')
 
     with open(out_path, "w") as fh:
         fh.write("\n".join(p))
     n_asteroids = sum(1 for _, lv in cells.values() if lv > 0)
     print(f"wrote {out_path}: {ncols} weeks, {n_asteroids} asteroids, "
-          f"path {total:.0f}px, duration {dur:.1f}s")
+          f"{len(bullets)} bullets, loop {DUR:.0f}s")
 
 
 if __name__ == "__main__":
