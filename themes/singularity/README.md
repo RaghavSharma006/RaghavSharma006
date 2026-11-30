@@ -1,6 +1,6 @@
 <!-- theme: singularity -->
 <p align="center">
-  <img src="themes/singularity/banner.svg" width="100%" alt="Singularity — Schwarzschild black hole with accretion disk, photon sphere and ISCO" />
+  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/starfield-banner.svg" width="100%" alt="Raghav Sharma — starfield banner" />
 </p>
 
 <h1 align="center">Raghav Sharma</h1>
