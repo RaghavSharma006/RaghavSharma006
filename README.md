@@ -71,3 +71,5 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/rocket-snake.svg" width="100%" alt="Rocket blasting through my contribution asteroids" />
 </p>
+
+<p align="center"><sub>Every asteroid is a day I committed — months on top, weekdays on the left. The rocket clears them column by column.</sub></p>
