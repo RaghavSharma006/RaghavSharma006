@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Singularity — Schwarzschild black hole</title>
+  <desc id="desc">A Schwarzschild black hole seen edge-on: event horizon at r = Rs, photon sphere at r = 1.5 Rs, shadow at r = 2.6 Rs, ISCO at r = 3 Rs, an accretion disk with the approaching side brighter, and the lensed image of the far disk arcing over the shadow.</desc>
+  <rect width="1200" height="300" fill="#07060a"/>
+  <rect x="0.5" y="0.5" width="1199" height="299" fill="none" stroke="#263344"/>
+
+  <!-- star field -->
+  <g>
+    <circle cx="544.4" cy="166.3" r="1.43" fill="#f5efe4" opacity="0.29"/>
+    <circle cx="702.1" cy="64.2" r="1.06" fill="#f5efe4" opacity="0.34"/>
+    <circle cx="125.9" cy="96.5" r="0.68" fill="#f5efe4" opacity="0.65"/>
+    <circle cx="64.9" cy="281.2" r="1.47" fill="#f5efe4" opacity="0.56"/>
+    <circle cx="200.0" cy="18.1" r="1.08" fill="#d9a441" opacity="0.23"/>
+    <circle cx="298.6" cy="22.2" r="1.02" fill="#f5efe4" opacity="0.44"/>
+    <circle cx="622.3" cy="188.2" r="1.05" fill="#f5efe4" opacity="0.35"/>
+    <circle cx="340.9" cy="285.4" r="1.5" fill="#f5efe4" opacity="0.66"/>
+    <circle cx="384.2" cy="76.5" r="0.86" fill="#f5efe4" opacity="0.24"/>
+    <circle cx="483.7" cy="244.3" r="0.95" fill="#f5efe4" opacity="0.44"/>
+    <circle cx="16.6" cy="71.0" r="1.42" fill="#f5efe4" opacity="0.46"/>
+    <circle cx="480.2" cy="33.9" r="1.17" fill="#8b7bb8" opacity="0.63"/>
+    <circle cx="117.8" cy="104.5" r="1.47" fill="#d9a441" opacity="0.62"/>
+    <circle cx="303.8" cy="41.5" r="0.65" fill="#d9a441" opacity="0.64"/>
+    <circle cx="669.3" cy="135.7" r="0.77" fill="#d9a441" opacity="0.37"/>
+    <circle cx="767.9" cy="45.7" r="0.98" fill="#8b7bb8" opacity="0.32"/>
+    <circle cx="1150.0" cy="232.5" r="0.87" fill="#d9a441" opacity="0.69"/>
+    <circle cx="476.5" cy="246.4" r="1.18" fill="#f5efe4" opacity="0.18"/>
+    <circle cx="265.1" cy="84.3" r="1.3" fill="#f5efe4" opacity="0.38"/>
+    <circle cx="101.7" cy="38.5" r="1.12" fill="#f5efe4" opacity="0.33"/>
+    <circle cx="450.2" cy="137.3" r="1.46" fill="#f5efe4" opacity="0.3"/>
+    <circle cx="1028.1" cy="63.7" r="0.74" fill="#f5efe4" opacity="0.7"/>
+    <circle cx="307.4" cy="65.6" r="1.27" fill="#d9a441" opacity="0.72"/>
+    <circle cx="1125.8" cy="254.0" r="1.14" fill="#d9a441" opacity="0.43"/>
+    <circle cx="61.2" cy="275.8" r="0.81" fill="#8b7bb8" opacity="0.59"/>
+    <circle cx="978.1" cy="176.2" r="0.86" fill="#f5efe4" opacity="0.2"/>
+    <circle cx="96.3" cy="76.1" r="1.1" fill="#f5efe4" opacity="0.67"/>
+    <circle cx="343.3" cy="263.5" r="0.78" fill="#8b7bb8" opacity="0.21"/>
+    <circle cx="536.6" cy="30.4" r="0.76" fill="#f5efe4" opacity="0.4"/>
+    <circle cx="169.7" cy="112.5" r="1.4" fill="#f5efe4" opacity="0.74"/>
+    <circle cx="823.3" cy="173.0" r="0.73" fill="#d9a441" opacity="0.16"/>
+    <circle cx="1079.1" cy="204.7" r="1.47" fill="#f5efe4" opacity="0.21"/>
+    <circle cx="579.3" cy="212.7" r="0.89" fill="#d9a441" opacity="0.45"/>
+    <circle cx="653.8" cy="214.5" r="1.41" fill="#f5efe4" opacity="0.37"/>
+    <circle cx="942.5" cy="262.9" r="0.92" fill="#f5efe4" opacity="0.58"/>
+    <circle cx="1033.4" cy="127.5" r="1.31" fill="#f5efe4" opacity="0.67"/>
+    <circle cx="746.0" cy="118.0" r="1.12" fill="#d9a441" opacity="0.33"/>
+    <circle cx="762.8" cy="284.2" r="1.39" fill="#f5efe4" opacity="0.6"/>
+    <circle cx="874.5" cy="172.0" r="1.0" fill="#d9a441" opacity="0.4"/>
+    <circle cx="892.2" cy="22.1" r="1.14" fill="#8b7bb8" opacity="0.46"/>
+    <circle cx="831.7" cy="149.3" r="1.15" fill="#8b7bb8" opacity="0.43"/>
+    <circle cx="29.2" cy="95.9" r="1.21" fill="#d9a441" opacity="0.31"/>
+    <circle cx="1073.9" cy="193.5" r="1.0" fill="#f5efe4" opacity="0.69"/>
+    <circle cx="793.8" cy="68.0" r="0.99" fill="#f5efe4" opacity="0.39"/>
+    <circle cx="1044.2" cy="118.6" r="1.12" fill="#d9a441" opacity="0.37"/>
+    <circle cx="595.9" cy="241.7" r="1.36" fill="#f5efe4" opacity="0.36"/>
+    <circle cx="120" cy="52" r="1.7" fill="#f5efe4" opacity="0.85"/>
+    <circle cx="1090" cy="96" r="1.7" fill="#f5efe4" opacity="0.85"/>
+    <circle cx="180" cy="236" r="1.7" fill="#f5efe4" opacity="0.85"/>
+    <circle cx="1064" cy="218" r="1.7" fill="#f5efe4" opacity="0.85"/>
+    <circle cx="52" cy="168" r="1.7" fill="#f5efe4" opacity="0.85"/>
+  </g>
+
+  <!-- diagram axes -->
+  <g stroke="#263344" stroke-width="1" stroke-dasharray="2 6" opacity="0.35">
+    <line x1="700" y1="16" x2="700" y2="284"/>
+    <line x1="16" y1="150" x2="1184" y2="150"/>
+  </g>
+
+  <!-- header -->
+  <text x="32" y="34" fill="#f5efe4" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="bold" letter-spacing="2">SINGULARITY</text>
+  <text x="1168" y="34" fill="#9a8f7a" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" text-anchor="end">schwarzschild · M = 1 · a = 0</text>
+
+  <!-- accretion disk, far side (behind the shadow) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 450 150 A 250 54 0 0 1 700 96" stroke="#f5c86e" stroke-width="5" opacity="0.85"/>
+    <path d="M 700 96 A 250 54 0 0 1 950 150" stroke="#8a6a2f" stroke-width="4" opacity="0.55"/>
+  </g>
+
+  <!-- ISCO ring, r = 3 Rs -->
+  <circle cx="700" cy="150" r="66" fill="none" stroke="#8b7bb8" stroke-width="1" stroke-dasharray="3 5" opacity="0.75"/>
+
+  <!-- shadow, r = 2.6 Rs, with photon-ring rim -->
+  <circle cx="700" cy="150" r="58" fill="#050408" stroke="#e8b34b" stroke-width="1.5" opacity="0.9"/>
+
+  <!-- photon sphere, r = 1.5 Rs -->
+  <circle cx="700" cy="150" r="33" fill="none" stroke="#f5efe4" stroke-width="1" stroke-dasharray="2 4" opacity="0.7"/>
+
+  <!-- event horizon, r = Rs -->
+  <circle cx="700" cy="150" r="22" fill="#000000" stroke="#f5efe4" stroke-width="1" opacity="0.9"/>
+
+  <!-- one photon orbiting the photon sphere -->
+  <circle cx="733" cy="150" r="2.2" fill="#ffe9b0">
+    <animateTransform attributeName="transform" type="rotate" from="0 700 150" to="360 700 150" dur="9s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- accretion disk, near side (in front of the shadow) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 950 150 A 250 54 0 0 1 700 204" stroke="#8a6a2f" stroke-width="4" opacity="0.55"/>
+    <path d="M 700 204 A 250 54 0 0 1 450 150" stroke="#f5c86e" stroke-width="5" opacity="0.95"/>
+  </g>
+
+  <!-- disk particles in orbit -->
+  <g>
+    <circle cx="0" cy="0" r="1.8" fill="#f5c86e" opacity="0.9">
+      <animateMotion path="M 450 150 A 250 54 0 1 1 950 150 A 250 54 0 1 1 450 150" dur="42s" begin="-14s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="1.5" fill="#d9a441" opacity="0.85">
+      <animateMotion path="M 450 150 A 250 54 0 1 1 950 150 A 250 54 0 1 1 450 150" dur="58s" begin="-37s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="1.4" fill="#e8b34b" opacity="0.8">
+      <animateMotion path="M 450 150 A 250 54 0 1 1 950 150 A 250 54 0 1 1 450 150" dur="74s" begin="-9s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- gravitational lensing: lensed image of the far disk over the shadow -->
+  <path d="M 610 96 Q 700 14 790 96" fill="none" stroke="#f5efe4" stroke-width="1.5" stroke-linecap="round" opacity="0.45">
+    <animate attributeName="opacity" values="0.35;0.62;0.35" dur="14s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- leader lines -->
+  <g stroke="#263344" stroke-width="1" opacity="0.8">
+    <line x1="212" y1="73" x2="667" y2="102"/>
+    <line x1="212" y1="103" x2="675" y2="129"/>
+    <line x1="212" y1="133" x2="681" y2="139"/>
+    <line x1="1058" y1="53" x2="790" y2="96"/>
+    <line x1="1068" y1="103" x2="751" y2="108"/>
+    <line x1="236" y1="243" x2="523" y2="188"/>
+  </g>
+  <g fill="#9a8f7a">
+    <circle cx="667" cy="102" r="1.6"/>
+    <circle cx="675" cy="129" r="1.6"/>
+    <circle cx="681" cy="139" r="1.6"/>
+    <circle cx="790" cy="96" r="1.6"/>
+    <circle cx="751" cy="108" r="1.6"/>
+    <circle cx="523" cy="188" r="1.6"/>
+  </g>
+
+  <!-- labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" fill="#9a8f7a">
+    <text x="48" y="76">shadow · r ≈ 2.6 Rs</text>
+    <text x="48" y="106">photon sphere · r = 1.5 Rs</text>
+    <text x="48" y="136">event horizon · r = Rs</text>
+    <text x="1168" y="56" text-anchor="end">lensed disk image</text>
+    <text x="1168" y="106" text-anchor="end">ISCO · r = 3 Rs</text>
+    <text x="48" y="246">accretion disk · doppler beamed</text>
+    <text x="32" y="276">Rs = 2GM / c²</text>
+    <text x="700" y="262" text-anchor="middle" font-size="9">5 Rs</text>
+    <text x="1168" y="276" text-anchor="end">fig. 01</text>
+  </g>
+
+  <!-- scale bar, 5 Rs -->
+  <g stroke="#9a8f7a" stroke-width="1">
+    <line x1="645" y1="272" x2="755" y2="272"/>
+    <line x1="645" y1="268" x2="645" y2="276"/>
+    <line x1="755" y1="268" x2="755" y2="276"/>
+  </g>
+</svg>
