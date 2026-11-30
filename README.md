@@ -66,6 +66,12 @@
   <img src="https://komarev.com/ghpvc/?username=RaghavSharma006&color=brightgreen" alt="Profile Views" />
 </p>
 
+## ☄️ Projects in Orbit
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/project-asteroids.svg" width="100%" alt="Spaceship flying through asteroids named after my projects" />
+</p>
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/profile-3d-contrib/profile-night-green.svg" width="100%" alt="3D contribution graph" />
 </p>
