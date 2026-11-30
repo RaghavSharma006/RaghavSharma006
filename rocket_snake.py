@@ -24,7 +24,7 @@ from datetime import date
 CELL = 16          # asteroid cell size (px)
 GAP = 5            # gap between cells (px)
 PITCH = CELL + GAP
-MARGIN_LEFT = 34   # room for weekday labels
+MARGIN_LEFT = 42   # room for weekday labels
 MARGIN_RIGHT = 12
 MARGIN_TOP = 26    # room for month labels
 LANE_Y = MARGIN_TOP + 7 * PITCH + 30   # rocket lane centre
@@ -37,7 +37,8 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rocket-snake/2.0"
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 RADIUS = {1: 5.0, 2: 6.5, 3: 8.0, 4: 9.0}
-WEEKDAYS = {1: "Mon", 3: "Wed", 5: "Fri"}
+WEEKDAYS = {0: "Sun", 1: "Mon", 2: "Tue", 3: "Wed",
+            4: "Thu", 5: "Fri", 6: "Sat"}
 
 
 def fetch_cells(user):
@@ -124,7 +125,7 @@ def build(user, out_path):
     lane_x0 = cx(0) - 40
     lane_x1 = cx(ncols - 1) + 40
     v_rocket = (lane_x1 - lane_x0) / DUR
-    nose_y = LANE_Y - 27  # bullet start height (rocket nose)
+    bullet_y0 = LANE_Y - 14  # bullets leave from the top of the rocket
 
     # Fire time per column, and blast time per asteroid.
     def fire_time(col):
@@ -139,10 +140,10 @@ def build(user, out_path):
             continue
         t_fire = fire_time(col)
         top_y = min(cy(r) for r, _ in col_cells)
-        t_end = t_fire + (nose_y - (top_y - 6)) / BULLET_SPEED
-        bullets[col] = (t_fire / DUR, t_end / DUR, top_y - 6 - nose_y)
+        t_end = t_fire + (bullet_y0 - (top_y - 6)) / BULLET_SPEED
+        bullets[col] = (t_fire / DUR, t_end / DUR, top_y - 6 - bullet_y0)
         for r, _ in col_cells:
-            t_blast = t_fire + (nose_y - cy(r)) / BULLET_SPEED
+            t_blast = t_fire + (bullet_y0 - cy(r)) / BULLET_SPEED
             blast[(col, r)] = t_blast / DUR
 
     rnd = random.Random(7)
@@ -175,13 +176,13 @@ def build(user, out_path):
         label_xs.append(x)
         p.append(f'<text x="{x:.1f}" y="17" text-anchor="middle" '
                  f'font-family="Segoe UI, Helvetica, Arial, sans-serif" '
-                 f'font-size="12" fill="#9ca3af">{MONTHS[mo - 1]}</text>')
+                 f'font-size="12" fill="#d1d5db">{MONTHS[mo - 1]}</text>')
 
-    # Weekday labels on the left.
+    # Weekday labels on the left - every day, so any row can be read off.
     for row, name in WEEKDAYS.items():
-        p.append(f'<text x="28" y="{cy(row) + 4:.1f}" text-anchor="end" '
+        p.append(f'<text x="36" y="{cy(row) + 4:.1f}" text-anchor="end" '
                  f'font-family="Segoe UI, Helvetica, Arial, sans-serif" '
-                 f'font-size="11" fill="#9ca3af">{name}</text>')
+                 f'font-size="12" fill="#d1d5db">{name}</text>')
 
     # Cells: empty days are faint dots, contribution days are asteroids.
     for (col, row), (_, level) in sorted(cells.items()):
@@ -215,7 +216,7 @@ def build(user, out_path):
     # Bullets: one per column that has asteroids, flying straight up.
     for col, (f0, f1, dy) in sorted(bullets.items()):
         x = cx(col)
-        p.append(f'<g transform="translate({x:.1f} {nose_y:.1f})" '
+        p.append(f'<g transform="translate({x:.1f} {bullet_y0:.1f})" '
                  f'opacity="0">{window_anim(f0, f1, DUR)}'
                  f'<g><animateTransform attributeName="transform" '
                  f'type="translate" values="0 0;0 0;0 {dy:.1f};0 {dy:.1f}" '
@@ -225,17 +226,17 @@ def build(user, out_path):
                  f'fill="#ffffff"/><circle r="3.5" fill="#ffffff" '
                  f'opacity="0.85"/></g></g>')
 
-    # Rocket gliding along the lane, nose up, gentle up-down bob.
+    # Rocket flying horizontally along the lane, with a gentle up-down bob.
     p.append(f'''<g><animateMotion dur="{DUR:.1f}s" repeatCount="indefinite" path="M {lane_x0:.1f} {LANE_Y} L {lane_x1:.1f} {LANE_Y}"/>
 <g><animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="1.2s" repeatCount="indefinite"/>
-<g transform="rotate(-90)"><g transform="scale({ROCKET_SCALE})">
+<g transform="scale({ROCKET_SCALE})">
 <path d="M -30 -4 L -52 0 L -30 4 Z" fill="#e5e7eb"><animate attributeName="opacity" values="0.4;1;0.4" dur="0.35s" repeatCount="indefinite"/></path>
 <path d="M -28 -7 L 12 -14 L 38 0 L 12 14 L -28 7 Z" fill="#f3f4f6"/>
 <path d="M -16 -7 L -30 -24 L -8 -9 Z" fill="#d1d5db"/>
 <path d="M -16 7 L -30 24 L -8 9 Z" fill="#d1d5db"/>
 <rect x="-32" y="-5" width="6" height="10" fill="#6b7280"/>
 <ellipse cx="10" cy="-3" rx="8" ry="4" fill="#9ca3af"/>
-</g></g></g></g>''')
+</g></g></g>''')
     p.append('</svg>')
 
     with open(out_path, "w") as fh:
