@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rocket Snake v7: a retro side-scrolling rocket game built from the
+"""Rocket Snake v8: a retro side-scrolling rocket game built from the
 user's GitHub contribution grid - NOT the snake game.
 
 The rocket keeps flying horizontally (left to right, never stopping) and
@@ -9,6 +9,12 @@ below or above. Movement is axis-aligned, like the classics: when it
 goes horizontal it ONLY goes horizontal, when it goes vertical it ONLY
 goes vertical - never diagonal. Turns are rounded so the flight is
 smooth, never jaggy.
+
+Detection: the rocket spots the next column's asteroids from up to
+250px away (about 12 columns, ~2 seconds of flight) and starts moving
+up or down toward them right away - it does not wait until it is on top
+of them. It lines up early, cruises in at the asteroid's row, and only
+then fires forward from close range (~60px).
 
 How a column is cleared: the rocket flies right to a firing position
 about 60px short of the column, then strafes up and down at that spot
@@ -47,8 +53,10 @@ FIRE_DIST = 60.0      # nose-to-asteroid distance when firing (close!)
 NOSE_OFFSET = 26.0    # rocket nose ahead of its centre (scale 0.7)
 ROCKET_SCALE = 0.7
 CORNER_R = 8.0        # rounded-corner radius for smooth turns
+DETECT_DIST = 250.0   # how far ahead the rocket spots the next column
+                      # and starts moving up/down toward it (px)
 
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rocket-snake/7.0"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rocket-snake/8.0"}
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -172,13 +180,13 @@ def build(user, out_path):
     def cy(row):
         return MARGIN_TOP + row * PITCH + CELL / 2
 
-    # Flight plan, axis-aligned only. For each column with asteroids the
-    # rocket flies right to a firing position FIRE_DIST + NOSE_OFFSET
-    # short of the column, then strafes up/down at that spot - still
-    # facing right - to line up with each asteroid in the column and
-    # shoot it from the front. The strafe goes to the nearer extreme
-    # first, then the far one, so every asteroid in the column is lined
-    # up. Never diagonal, never a vertical shot.
+    # Flight plan, axis-aligned only. The rocket spots the next column's
+    # asteroids DETECT_DIST ahead and starts moving up/down toward them
+    # right away (as early as just after clearing the previous column),
+    # then cruises in at the asteroid's row and fires forward from close
+    # range. At the firing position it strafes through the column's
+    # remaining asteroid rows, still facing right. Never diagonal, never
+    # a vertical shot.
     asteroid_cols = sorted({c for (c, _), (_, lv) in cells.items()
                             if lv > 0})
     first_row = min(r for (c, r), (_, lv) in cells.items()
@@ -186,21 +194,29 @@ def build(user, out_path):
     fx_first = cx(asteroid_cols[0]) - FIRE_DIST - NOSE_OFFSET
     pts = [(fx_first - 40, cy(first_row))]
     cur_y = cy(first_row)
+    prev_x = fx_first - 40
+    leads = []
     for col in asteroid_cols:
         fx = cx(col) - FIRE_DIST - NOSE_OFFSET
         rows = sorted(r for (c, r), (_, lv) in cells.items()
                       if c == col and lv > 0)
         lo, hi = rows[0], rows[-1]
-        pts.append((fx, cur_y))
+        # Start moving up/down toward this column as early as the
+        # detection range allows (or right after the previous column).
+        x_move = max(prev_x + 10, cx(col) - DETECT_DIST)
+        leads.append(cx(col) - x_move)
         if abs(cur_y - cy(lo)) <= abs(cur_y - cy(hi)):
             first, second = lo, hi
         else:
             first, second = hi, lo
-        pts.append((fx, cy(first)))
+        pts.append((x_move, cur_y))
+        pts.append((x_move, cy(first)))
         cur_y = cy(first)
+        pts.append((fx, cur_y))
         if cy(second) != cur_y:
             pts.append((fx, cy(second)))
             cur_y = cy(second)
+        prev_x = fx
     pts.append((cx(ncols - 1) + 40, cur_y))
 
     path_d, path_pts = rounded_path(pts)
@@ -363,7 +379,8 @@ def build(user, out_path):
         fh.write("\n".join(p))
     n_asteroids = sum(1 for _, lv in cells.values() if lv > 0)
     print(f"wrote {out_path}: {ncols} weeks, {n_asteroids} asteroids, "
-          f"{len(bullets)} bullets, path {total:.0f}px, loop {dur:.1f}s")
+          f"{len(bullets)} bullets, path {total:.0f}px, loop {dur:.1f}s, "
+          f"detection lead {min(leads):.0f}-{max(leads):.0f}px")
 
 
 if __name__ == "__main__":
