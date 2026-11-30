@@ -1,75 +1,55 @@
+<!-- theme: asteroid -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/starfield-banner.svg" width="100%" alt="Raghav Sharma — starfield banner" />
+  <img src="themes/asteroid/banner.svg" width="100%" alt="Raghav Sharma — deep space banner" />
 </p>
 
 <h1 align="center">Raghav Sharma</h1>
 
 <p align="center">Exploring black holes · Building in public</p>
 
-### 🌌 Developer | Tech Explorer
+## About
 
-- 🎓 **B.E. Computer Science**, Chandigarh University
-- 🌐 **Portfolio:** [ravero.in](https://ravero.in)
-- 🎙️ Building **Boli Khata** — voice-first bookkeeping for kirana shops (HackOS × Wispr Flow Round 2)
-- 🧠 Projects: **NeuralCore** (neural network framework from scratch in Java) · **MandelBrot Atlas** · **PolyCrypt**
-- 🏨 **CasaFlow** — hotel operations platform, live at [casaflow.tech](https://casaflow.tech)
-- 🖼️ **Lumaire** — firmware + Flutter app for Spectra 6 E-Ink photo frames
-- 📫 **Email:** raghav007ff@gmail.com
+- B.E. Computer Science, Chandigarh University
+- Building Boli Khata — voice-first bookkeeping for kirana shops (HackOS × Wispr Flow Round 2)
+- Portfolio: [ravero.in](https://ravero.in)
 
-## 🌐 Connect with Me
-
-[![Ravero.in](https://img.shields.io/badge/ravero.in-6b7280?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.in) [![Ravero.org](https://img.shields.io/badge/ravero.org-9ca3af?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravero.org) [![Email](https://img.shields.io/badge/raghav007ff@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:raghav007ff@gmail.com) [![YouTube](https://img.shields.io/badge/Ravero.Creates-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Ravero.Creates)
-
-## 🕳️ Featured Projects
+## Featured projects
 
 | Project | What it is |
 |---|---|
-| **[Boli Khata](https://github.com/RaghavSharma006/boli-khata)** | Voice-first bookkeeping for kirana shops — HackOS × Wispr Flow Round 2 |
-| **[CasaFlow](https://github.com/RaghavSharma006/CasaFlow)** | Hotel operations platform — front desk, housekeeping, maintenance, management. Live at [casaflow.tech](https://casaflow.tech) |
-| **[Lumaire](https://github.com/RaghavSharma006/lumaire)** | Firmware + Flutter app for Spectra 6 E-Ink photo frames |
-| **[LocalDrive](https://github.com/RaghavSharma006/LocalDrive)** | Standalone Windows app for mounting TeraBox as a virtual drive |
-| **[branchcraft](https://github.com/RaghavSharma006/branchcraft)** | Lightweight visual Git workspace with offline local Git, clone-free GitHub history, and portable MCP tools for AI agents. Live at [branchcraft-rho.vercel.app](https://branchcraft-rho.vercel.app) |
-| **[NeuralCore](https://github.com/RaghavSharma006/NeuralCore)** | Neural network framework from scratch in Core Java |
-| **[MandelBrot](https://github.com/RaghavSharma006/MandelBrot)** | Interactive Mandelbrot & Julia set explorer — live at [fractal.ravero.in](https://fractal.ravero.in) |
-| **[PolyCrypt](https://github.com/RaghavSharma006/PolyCrypt)** | Multi-key encryption web app using Lagrange interpolation |
+| [Boli Khata](https://github.com/RaghavSharma006/boli-khata) | Voice-first bookkeeping for kirana shops — HackOS × Wispr Flow Round 2 |
+| [CasaFlow](https://github.com/RaghavSharma006/CasaFlow) | Hotel operations platform — front desk, housekeeping, maintenance, management, live at [casaflow.tech](https://casaflow.tech) |
+| [Lumaire](https://github.com/RaghavSharma006/lumaire) | Firmware + Flutter app for Spectra 6 E-Ink photo frames |
+| [LocalDrive](https://github.com/RaghavSharma006/LocalDrive) | Standalone Windows app for mounting TeraBox as a virtual drive |
+| [branchcraft](https://github.com/RaghavSharma006/branchcraft) | Lightweight visual Git workspace with offline local Git, clone-free GitHub history, and portable MCP tools for AI agents, live at [branchcraft-rho.vercel.app](https://branchcraft-rho.vercel.app) |
+| [NeuralCore](https://github.com/RaghavSharma006/NeuralCore) | Neural network framework from scratch in Core Java |
+| [MandelBrot](https://github.com/RaghavSharma006/MandelBrot) | Interactive Mandelbrot & Julia set explorer, live at [fractal.ravero.in](https://fractal.ravero.in) |
+| [PolyCrypt](https://github.com/RaghavSharma006/PolyCrypt) | Multi-key encryption web app using Lagrange interpolation |
+| [CommitVerse](https://github.com/RaghavSharma006/CommitVerse) | Turns the contribution calendar into animated SVG worlds — this profile's Garden and Singularity animations come from it |
 
-⭐ If you like what I build, star a repo — it costs nothing and it genuinely helps my work get seen.
+## Tech stack
 
-## ⚡ Tech Stack
+Java · JavaScript · HTML5 · CSS3 · MySQL · Git · GitHub
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-
-## 📊 GitHub Insights
+## GitHub insights
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=RaghavSharma006&show_icons=true&hide_border=true&title_color=ffffff&icon_color=ffffff&text_color=9f9f9f&bg_color=0d1117" alt="GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaghavSharma006&layout=compact&hide_border=true&title_color=ffffff&text_color=9f9f9f&bg_color=0d1117" alt="Top Languages" />
+  <img src="https://github-readme-stats.vercel.app/api?username=RaghavSharma006&show_icons=true&hide_border=true&bg_color=05070d&title_color=6b8cae&icon_color=c0c8d4&text_color=8a94a6" alt="GitHub stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaghavSharma006&layout=compact&hide_border=true&bg_color=05070d&title_color=6b8cae&text_color=8a94a6" alt="Top languages" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=RaghavSharma006&hide_border=true&background=0d1117&border=0d1117&stroke=ffffff&ring=ffffff&fire=ffffff&currStreakNum=ffffff&sideNums=9f9f9f&currStreakLabel=ffffff&sideLabels=9f9f9f&dates=9f9f9f" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=RaghavSharma006&hide_border=true&background=05070d&border=05070d&stroke=6b8cae&ring=6b8cae&fire=c0c8d4&currStreakNum=c0c8d4&sideNums=8a94a6&currStreakLabel=6b8cae&sideLabels=8a94a6&dates=8a94a6" alt="GitHub streak" />
 </p>
+
+## Rocket vs asteroids
 
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=RaghavSharma006&no-frame=true&no-bg=true&margin-w=4&theme=flat" alt="GitHub Trophies" />
+  <img src="rocket-snake.svg" width="100%" alt="Rocket blasting through contribution asteroids" />
 </p>
 
-## 👀 Profile Views
+<p align="center">Every asteroid is a day I committed — the rocket flies right and clears them all</p>
 
-<p align="left">
-  <img src="https://komarev.com/ghpvc/?username=RaghavSharma006&color=brightgreen" alt="Profile Views" />
-</p>
+## Connect
 
-## 🚀 Rocket vs. Asteroids
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/rocket-snake.svg" width="100%" alt="Rocket blasting through my contribution asteroids" />
-</p>
-
-<p align="center"><sub>Every asteroid is a day I committed — months on top, weekdays on the left. The rocket keeps flying right, steering up and down to blast them all.</sub></p>
+[ravero.in](https://ravero.in) · [ravero.org](https://ravero.org) · [raghav007ff@gmail.com](mailto:raghav007ff@gmail.com) · [Ravero Creates on YouTube](https://www.youtube.com/@Ravero.Creates)
