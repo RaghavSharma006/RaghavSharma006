@@ -36,12 +36,12 @@ Java · JavaScript · HTML5 · CSS3 · MySQL · Git · GitHub
 ## GitHub insights
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=RaghavSharma006&show_icons=true&hide_border=true&title_color=e8b34b&icon_color=f5efe4&text_color=9a8f7a&bg_color=07060a" alt="GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaghavSharma006&layout=compact&hide_border=true&title_color=e8b34b&text_color=9a8f7a&bg_color=07060a" alt="Top Languages" />
+  <img src="https://github-readme-stats.vercel.app/api?username=RaghavSharma006&show_icons=true&hide_border=true&title_color=6b8cae&icon_color=e8ecf2&text_color=8a94a6&bg_color=07060a" alt="GitHub Stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaghavSharma006&layout=compact&hide_border=true&title_color=6b8cae&text_color=8a94a6&bg_color=07060a" alt="Top Languages" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=RaghavSharma006&hide_border=true&background=07060a&border=07060a&stroke=e8b34b&ring=e8b34b&fire=e8b34b&currStreakNum=f5efe4&sideNums=9a8f7a&currStreakLabel=f5efe4&sideLabels=9a8f7a&dates=9a8f7a" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=RaghavSharma006&hide_border=true&background=07060a&border=07060a&stroke=6b8cae&ring=6b8cae&fire=6b8cae&currStreakNum=e8ecf2&sideNums=8a94a6&currStreakLabel=e8ecf2&sideLabels=8a94a6&dates=8a94a6" alt="GitHub Streak" />
 </p>
 
 ## Singularity
