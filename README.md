@@ -13,7 +13,7 @@
 - Building Boli Khata — voice-first bookkeeping for kirana shops (HackOS × Wispr Flow Round 2)
 - Currently working on neural networks from scratch, encryption, and tools for small businesses
 
-<p align="center"><sub>field notes — Boli Khata, round 2 of HackOS × Wispr Flow · 208 contributions on the calendar below</sub></p>
+<p align="center"><sub>field notes — Boli Khata, round 2 of HackOS × Wispr Flow · 227 contributions on the calendar below</sub></p>
 
 ## Featured projects
 
@@ -50,7 +50,7 @@ Java · JavaScript · HTML5 · CSS3 · MySQL · Git · GitHub
   <img src="themes/singularity/contributions.svg" width="100%" alt="Singularity — contribution particles spiral into a gravitational well" />
 </p>
 
-<p align="center"><sub>208 contributions on 22 active days, spiralling into the well</sub></p>
+<p align="center"><sub>227 contributions on 22 active days, spiralling into the well</sub></p>
 
 ## Connect
 
