@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Rocket Snake v6: a retro side-scrolling rocket game built from the
+"""Rocket Snake v7: a retro side-scrolling rocket game built from the
 user's GitHub contribution grid - NOT the snake game.
 
 The rocket keeps flying horizontally (left to right, never stopping) and
 steers up and down to hunt the asteroids, like the old retro shooters.
-Its movement is axis-aligned, like the classics: when it goes horizontal
-it ONLY goes horizontal, when it goes vertical it ONLY goes vertical -
-never diagonal. Turns are rounded so the flight is smooth, never jaggy.
-It flies right to a column, sweeps up or down through it, then flies on.
-When its nose is close to a rock (about 60px, never sniping from far
-away) it fires a bullet straight at it, and the rock bursts (white flash
-+ fading ring) just before the rocket flies through the cleared cell.
+It ALWAYS faces right and ONLY kills asteroids in front of it - never
+below or above. Movement is axis-aligned, like the classics: when it
+goes horizontal it ONLY goes horizontal, when it goes vertical it ONLY
+goes vertical - never diagonal. Turns are rounded so the flight is
+smooth, never jaggy.
+
+How a column is cleared: the rocket flies right to a firing position
+about 60px short of the column, then strafes up and down at that spot
+- still facing right - firing forward at each asteroid in the column as
+it lines up with it. Each rock bursts (white flash + fading ring) just
+before the rocket flies through the cleared column. Bullets only ever
+travel forward, horizontally.
 
 Each contribution day is a small grey asteroid (size by level 1-4); empty
 days are faint dots. Month labels sit above the columns (centred on each
@@ -38,12 +43,12 @@ MARGIN_RIGHT = 12
 MARGIN_TOP = 26    # room for month labels
 ROCKET_SPEED = 110.0  # px per second, always flying right
 BULLET_SPEED = 400.0  # px per second, nose to rock
-FIRE_DIST = 60.0      # nose-to-asteroid path distance when firing (close!)
+FIRE_DIST = 60.0      # nose-to-asteroid distance when firing (close!)
 NOSE_OFFSET = 26.0    # rocket nose ahead of its centre (scale 0.7)
 ROCKET_SCALE = 0.7
 CORNER_R = 8.0        # rounded-corner radius for smooth turns
 
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rocket-snake/6.0"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rocket-snake/7.0"}
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -167,27 +172,35 @@ def build(user, out_path):
     def cy(row):
         return MARGIN_TOP + row * PITCH + CELL / 2
 
-    # Flight plan, axis-aligned only: fly right to a column, sweep up or
-    # down through it, fly on. Within a column the sweep goes to the
-    # nearer extreme first, then the far one, so every asteroid in the
-    # column is passed. Never diagonal.
+    # Flight plan, axis-aligned only. For each column with asteroids the
+    # rocket flies right to a firing position FIRE_DIST + NOSE_OFFSET
+    # short of the column, then strafes up/down at that spot - still
+    # facing right - to line up with each asteroid in the column and
+    # shoot it from the front. The strafe goes to the nearer extreme
+    # first, then the far one, so every asteroid in the column is lined
+    # up. Never diagonal, never a vertical shot.
     asteroid_cols = sorted({c for (c, _), (_, lv) in cells.items()
                             if lv > 0})
     first_row = min(r for (c, r), (_, lv) in cells.items()
                     if c == asteroid_cols[0] and lv > 0)
-    pts = [(cx(0) - 40, cy(first_row))]
+    fx_first = cx(asteroid_cols[0]) - FIRE_DIST - NOSE_OFFSET
+    pts = [(fx_first - 40, cy(first_row))]
     cur_y = cy(first_row)
     for col in asteroid_cols:
+        fx = cx(col) - FIRE_DIST - NOSE_OFFSET
         rows = sorted(r for (c, r), (_, lv) in cells.items()
                       if c == col and lv > 0)
         lo, hi = rows[0], rows[-1]
-        pts.append((cx(col), cur_y))
-        cur_y = cy(lo) if abs(cur_y - cy(lo)) <= abs(cur_y - cy(hi)) else cy(hi)
-        pts.append((cx(col), cur_y))
-        other = cy(hi) if cur_y == cy(lo) else cy(lo)
-        if other != cur_y:
-            pts.append((cx(col), other))
-            cur_y = other
+        pts.append((fx, cur_y))
+        if abs(cur_y - cy(lo)) <= abs(cur_y - cy(hi)):
+            first, second = lo, hi
+        else:
+            first, second = hi, lo
+        pts.append((fx, cy(first)))
+        cur_y = cy(first)
+        if cy(second) != cur_y:
+            pts.append((fx, cy(second)))
+            cur_y = cy(second)
     pts.append((cx(ncols - 1) + 40, cur_y))
 
     path_d, path_pts = rounded_path(pts)
@@ -211,26 +224,43 @@ def build(user, out_path):
         return (x0 + dx * t, y0 + dy * t, dx / norm, dy / norm)
 
     def nearest_s(x, y):
-        """Arc length of the path point closest to (x, y)."""
-        best_i, best_d = 0, float("inf")
-        for i, (px, py) in enumerate(path_pts):
-            dd = (px - x) ** 2 + (py - y) ** 2
-            if dd < best_d:
-                best_d, best_i = dd, i
-        return dists[best_i]
+        """Arc length of the closest point ON the path to (x, y).
+        Projects onto every segment - a nearest-vertex search is wrong
+        on long straight runs, where vertices are far apart."""
+        best_s, best_d2 = 0.0, float("inf")
+        for i in range(len(path_pts) - 1):
+            (x0, y0), (x1, y1) = path_pts[i], path_pts[i + 1]
+            dx, dy = x1 - x0, y1 - y0
+            seg2 = dx * dx + dy * dy
+            t = 0.0 if seg2 == 0 else clamp(((x - x0) * dx + (y - y0) * dy)
+                                            / seg2, 0.0, 1.0)
+            px, py = x0 + dx * t, y0 + dy * t
+            d2 = (px - x) ** 2 + (py - y) ** 2
+            if d2 < best_d2:
+                best_d2 = d2
+                best_s = dists[i] + math.sqrt(seg2) * t
+        return best_s
 
-    # One bullet per asteroid: fired when the nose is FIRE_DIST away
-    # along the flight path, arriving just before the rocket flies past.
+    # One bullet per asteroid, always forward and horizontal: the rocket
+    # fires when its centre reaches the firing position (fx, asteroid
+    # row), so its nose - always pointing right - is FIRE_DIST short of
+    # the rock. The bullet flies straight right, 60px, and the rock
+    # bursts on impact.
     bullets = []   # (nose_xy, rock_xy, f_fire, f_blast)
     blast = {}
     for (col, row), (_, level) in sorted(cells.items()):
         if level == 0:
             continue
         x, y = cx(col), cy(row)
-        s_ast = nearest_s(x, y)
-        t_fire = max(0.05, (s_ast - FIRE_DIST - NOSE_OFFSET) / ROCKET_SPEED)
-        px, py, dx, dy = point_at(ROCKET_SPEED * t_fire)
-        nose = (px + dx * NOSE_OFFSET, py + dy * NOSE_OFFSET)
+        fx = x - FIRE_DIST - NOSE_OFFSET
+        s_fire = nearest_s(fx, y)
+        t_fire = max(0.02, s_fire / ROCKET_SPEED)
+        px, py, _, _ = point_at(ROCKET_SPEED * t_fire)
+        # The bullet starts at the nose, on the asteroid's row, so the
+        # shot is exactly horizontal: the rocket's centre can sit a few
+        # px off the row where the flight path rounds a corner, and that
+        # must never tilt the bullet up or down.
+        nose = (px + NOSE_OFFSET, y)  # rocket always faces right
         dist_b = math.hypot(x - nose[0], y - nose[1])
         t_blast = t_fire + dist_b / BULLET_SPEED
         f_blast = t_blast / dur
@@ -304,21 +334,21 @@ def build(user, out_path):
              f'stroke="#ffffff" stroke-width="1" stroke-dasharray="3 3" '
              f'opacity="0.6"/>')
 
-    # Bullets: nose to rock, one per asteroid.
+    # Bullets: always a straight horizontal shot to the right.
     for (nx, ny), (rx, ry), f0, f1 in bullets:
         kp_vals, kp_keys = _deduped([(0.0, "0"), (f0, "0"), (f1, "1"),
                                      (1.0, "1")])
         p.append(f'<g opacity="0">{window_anim(f0, f1, dur)}'
                  f'<g><animateMotion dur="{dur:.1f}s" '
-                 f'repeatCount="indefinite" rotate="auto" calcMode="linear" '
+                 f'repeatCount="indefinite" calcMode="linear" '
                  f'path="M {nx:.1f} {ny:.1f} L {rx:.1f} {ry:.1f}" '
                  f'keyPoints="{kp_vals}" keyTimes="{kp_keys}"/>'
                  f'<rect x="-9" y="-2" width="18" height="4" rx="2" '
                  f'fill="#ffffff"/><circle r="3" fill="#ffffff" '
                  f'opacity="0.85"/></g></g>')
 
-    # Rocket flying the axis-aligned flight plan, turning with the path.
-    p.append(f'''<g><animateMotion dur="{dur:.1f}s" repeatCount="indefinite" rotate="auto" path="{path_d}"/>
+    # Rocket: always facing right (no rotate), flying the flight plan.
+    p.append(f'''<g><animateMotion dur="{dur:.1f}s" repeatCount="indefinite" path="{path_d}"/>
 <g transform="scale({ROCKET_SCALE})">
 <path d="M -30 -4 L -52 0 L -30 4 Z" fill="#e5e7eb"><animate attributeName="opacity" values="0.4;1;0.4" dur="0.35s" repeatCount="indefinite"/></path>
 <path d="M -28 -7 L 12 -14 L 38 0 L 12 14 L -28 7 Z" fill="#f3f4f6"/>
