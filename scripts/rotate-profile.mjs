@@ -1,16 +1,16 @@
 // Rotate the profile README to a different theme.
 // Run from the repository root: node scripts/rotate-profile.mjs
 // Reads the current theme from the first line of README.md
-// (<!-- theme: NAME -->), picks one of the other two themes at random,
+// (<!-- theme: NAME -->), switches to the other theme,
 // copies that theme's README over README.md and commits it.
 // A theme can never be picked twice in a row: the pick set always
 // excludes the current theme. If the marker is missing or unknown,
-// the current theme is "none" and any of the three can be picked.
+// the current theme is "none" and either of the two can be picked.
 import { copyFileSync, readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
-const THEMES = ['asteroid', 'flower', 'singularity'];
-const MARKER = /^<!-- theme: (asteroid|flower|singularity) -->$/;
+const THEMES = ['flower', 'singularity'];
+const MARKER = /^<!-- theme: (flower|singularity) -->$/;
 
 function currentTheme() {
   let firstLine = '';
