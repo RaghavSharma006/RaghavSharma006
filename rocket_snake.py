@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rocket Snake v8: a retro side-scrolling rocket game built from the
+"""Rocket Snake v9: a retro side-scrolling rocket game built from the
 user's GitHub contribution grid - NOT the snake game.
 
 The rocket keeps flying horizontally (left to right, never stopping) and
@@ -15,6 +15,13 @@ Detection: the rocket spots the next column's asteroids from up to
 up or down toward them right away - it does not wait until it is on top
 of them. It lines up early, cruises in at the asteroid's row, and only
 then fires forward from close range (~60px).
+
+Game feel: the loop is seamless - the rocket fades out as it leaves
+the right edge and fades back in on the left, so there is no teleport
+pop. Each burst throws out three sparks, a live score counter and a
+progress bar track the kills in a HUD strip along the bottom, "ALL
+CLEAR" flashes when the last rock bursts, and shooting stars streak
+across the sky. Monochrome, as ever.
 
 How a column is cleared: the rocket flies right to a firing position
 about 60px short of the column, then strafes up and down at that spot
@@ -172,7 +179,8 @@ def build(user, out_path):
     cells = fetch_cells(user)
     ncols = max(c for c, _ in cells) + 1
     width = MARGIN_LEFT + ncols * PITCH + MARGIN_RIGHT
-    height = MARGIN_TOP + 7 * PITCH + MARGIN_RIGHT
+    HUD_H = 18            # HUD strip along the bottom (score + bar)
+    height = MARGIN_TOP + 7 * PITCH + MARGIN_RIGHT + HUD_H
 
     def cx(col):
         return MARGIN_LEFT + col * PITCH + CELL / 2
@@ -217,7 +225,7 @@ def build(user, out_path):
             pts.append((fx, cy(second)))
             cur_y = cy(second)
         prev_x = fx
-    pts.append((cx(ncols - 1) + 40, cur_y))
+    pts.append((cx(ncols - 1) + 90, cur_y))
 
     path_d, path_pts = rounded_path(pts)
     dists = [0.0]
@@ -300,6 +308,25 @@ def build(user, out_path):
                  f'<animate attributeName="opacity" values="0.1;0.7;0.1" '
                  f'dur="{sd}s" begin="{sb}s" repeatCount="indefinite"/></circle>')
 
+    # Shooting stars: two streaks across the sky, one early in the
+    # loop and one halfway through. Drawn before the cells so the grid
+    # passes over them.
+    for (sx0, sy0, sx1, sy1, f0, f1) in [
+            (60, 14, 340, 66, 0.12, 0.165),
+            (740, 10, 1020, 70, 0.52, 0.565)]:
+        vals, keys = _deduped([(0.0, "0"), (f0, "0"),
+                                (f0 + 0.004, "0.9"), (f1 - 0.004, "0.9"),
+                                (f1, "0"), (1.0, "0")])
+        p.append(f'<g opacity="0"><animate attributeName="opacity" '
+                 f'values="{vals}" keyTimes="{keys}" dur="{dur:.1f}s" '
+                 f'repeatCount="indefinite"/><line x1="0" y1="0" x2="36" '
+                 f'y2="11" stroke="#ffffff" stroke-width="1.5" '
+                 f'stroke-linecap="round"><animateTransform '
+                 f'attributeName="transform" type="translate" '
+                 f'values="{sx0} {sy0};{sx0} {sy0};{sx1} {sy1};{sx1} {sy1}" '
+                 f'keyTimes="0;{f0:.4f};{f1:.4f};1" dur="{dur:.1f}s" '
+                 f'repeatCount="indefinite"/></line></g>')
+
     # Month labels: centred on each month's column span, min 34px apart.
     by_month = defaultdict(list)
     for (col, _), (d, _) in cells.items():
@@ -350,6 +377,28 @@ def build(user, out_path):
              f'stroke="#ffffff" stroke-width="1" stroke-dasharray="3 3" '
              f'opacity="0.6"/>')
 
+    # Burst sparks: three per asteroid, flying out radially as the rock
+    # bursts and fading fast, so the kill reads as an explosion, not a pop.
+    for idx, ((col, row), f) in enumerate(sorted(blast.items())):
+        x, y = cx(col), cy(row)
+        base = (idx * 137.5) % 360
+        for k in range(3):
+            ang = math.radians(base + k * 120)
+            ln = 12 + k * 3
+            dx, dy = ln * math.cos(ang), ln * math.sin(ang)
+            mv_vals, mv_keys = _deduped([(0.0, "0"), (f, "0"),
+                                         (f + 0.02, "1"), (1.0, "1")])
+            op_vals, op_keys = _deduped([(0.0, "0"), (f, "1"),
+                                         (f + 0.02, "0"), (1.0, "0")])
+            p.append(f'<g opacity="0"><animate attributeName="opacity" '
+                     f'values="{op_vals}" keyTimes="{op_keys}" '
+                     f'dur="{dur:.1f}s" repeatCount="indefinite"/>'
+                     f'<g><animateMotion dur="{dur:.1f}s" '
+                     f'repeatCount="indefinite" calcMode="linear" '
+                     f'path="M {x:.1f} {y:.1f} L {x + dx:.1f} {y + dy:.1f}" '
+                     f'keyPoints="{mv_vals}" keyTimes="{mv_keys}"/>'
+                     f'<circle r="1.7" fill="#e5e7eb"/></g></g>')
+
     # Bullets: always a straight horizontal shot to the right.
     for (nx, ny), (rx, ry), f0, f1 in bullets:
         kp_vals, kp_keys = _deduped([(0.0, "0"), (f0, "0"), (f1, "1"),
@@ -364,7 +413,13 @@ def build(user, out_path):
                  f'opacity="0.85"/></g></g>')
 
     # Rocket: always facing right (no rotate), flying the flight plan.
-    p.append(f'''<g><animateMotion dur="{dur:.1f}s" repeatCount="indefinite" path="{path_d}"/>
+    # Seamless loop: it fades out as it leaves the right edge and fades
+    # back in on the left, so the restart has no teleport pop.
+    f_in = clamp(50.0 / total, 0.002, 0.2)
+    f_out = clamp((total - 80.0) / total, 0.8, 0.998)
+    fade_vals, fade_keys = _deduped([(0.0, "0"), (f_in, "1"),
+                                     (f_out, "1"), (1.0, "0")])
+    p.append(f'''<g><animate attributeName="opacity" values="{fade_vals}" keyTimes="{fade_keys}" dur="{dur:.1f}s" repeatCount="indefinite"/><animateMotion dur="{dur:.1f}s" repeatCount="indefinite" path="{path_d}"/>
 <g transform="scale({ROCKET_SCALE})">
 <path d="M -30 -4 L -52 0 L -30 4 Z" fill="#e5e7eb"><animate attributeName="opacity" values="0.4;1;0.4" dur="0.35s" repeatCount="indefinite"/></path>
 <path d="M -28 -7 L 12 -14 L 38 0 L 12 14 L -28 7 Z" fill="#f3f4f6"/>
@@ -373,6 +428,45 @@ def build(user, out_path):
 <rect x="-32" y="-5" width="6" height="10" fill="#6b7280"/>
 <ellipse cx="10" cy="-3" rx="8" ry="4" fill="#9ca3af"/>
 </g></g>''')
+    # HUD strip: live score counter, progress bar that fills at each
+    # kill, and an ALL CLEAR flash when the last rock bursts.
+    blast_fs = sorted(blast.values())
+    n_ast = len(blast_fs)
+    for n in range(n_ast + 1):
+        if n == 0:
+            pts_w = [(0.0, "1"), (blast_fs[0], "0"), (1.0, "0")]
+        else:
+            f_start = blast_fs[n - 1]
+            f_end = blast_fs[n] if n < n_ast else 1.0
+            pts_w = [(0.0, "0"), (f_start, "1"), (f_end, "0"), (1.0, "0")]
+        s_vals, s_keys = _deduped(pts_w)
+        p.append(f'<text x="8" y="{MARGIN_TOP + 7 * PITCH + MARGIN_RIGHT + 13}" '
+                 f'text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" '
+                 f'font-size="11" fill="#d1d5db" opacity="0">'
+                 f'<animate attributeName="opacity" values="{s_vals}" '
+                 f'keyTimes="{s_keys}" dur="{dur:.1f}s" '
+                 f'repeatCount="indefinite"/>SCORE: {n}/{n_ast}</text>')
+    bar_x = 110
+    bar_y = MARGIN_TOP + 7 * PITCH + MARGIN_RIGHT + 7
+    bar_w = width - 8 - bar_x
+    p.append(f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="5" rx="2.5" fill="#262626"/>')
+    b_vals, b_keys = _deduped([(0.0, "0")] +
+                              [(f, f"{bar_w * (k + 1) / n_ast:.1f}")
+                               for k, f in enumerate(blast_fs)] +
+                              [(1.0, f"{bar_w}")])
+    p.append(f'<rect x="{bar_x}" y="{bar_y}" width="0" height="5" rx="2.5" fill="#e5e7eb">'
+             f'<animate attributeName="width" values="{b_vals}" '
+             f'keyTimes="{b_keys}" dur="{dur:.1f}s" repeatCount="indefinite"/></rect>')
+    f_last = blast_fs[-1]
+    f_show = min(f_last, 0.985)
+    ac_vals, ac_keys = _deduped([(0.0, "0"), (f_show, "1"),
+                                 (0.995, "1"), (1.0, "0")])
+    p.append(f'<text x="{width / 2:.1f}" y="100" text-anchor="middle" '
+             f'font-family="Segoe UI, Helvetica, Arial, sans-serif" '
+             f'font-size="22" font-weight="bold" letter-spacing="3" '
+             f'fill="#ffffff" opacity="0"><animate attributeName="opacity" '
+             f'values="{ac_vals}" keyTimes="{ac_keys}" dur="{dur:.1f}s" '
+             f'repeatCount="indefinite"/>ALL CLEAR</text>')
     p.append('</svg>')
 
     with open(out_path, "w") as fh:
@@ -380,7 +474,8 @@ def build(user, out_path):
     n_asteroids = sum(1 for _, lv in cells.values() if lv > 0)
     print(f"wrote {out_path}: {ncols} weeks, {n_asteroids} asteroids, "
           f"{len(bullets)} bullets, path {total:.0f}px, loop {dur:.1f}s, "
-          f"detection lead {min(leads):.0f}-{max(leads):.0f}px")
+          f"detection lead {min(leads):.0f}-{max(leads):.0f}px, "
+          f"HUD score+bar, {3 * n_asteroids} sparks, 2 shooting stars")
 
 
 if __name__ == "__main__":
