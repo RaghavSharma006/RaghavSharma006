@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Rocket Snake v5: a retro side-scrolling rocket game built from the
+"""Rocket Snake v6: a retro side-scrolling rocket game built from the
 user's GitHub contribution grid - NOT the snake game.
 
 The rocket keeps flying horizontally (left to right, never stopping) and
-steers up and down to hunt the asteroids, like the old retro shooters:
-its flight path weaves between the columns that have asteroids, dipping
-and climbing as it goes. When its nose is ~120px from a rock it fires a
-bullet at it, and the rock bursts (white flash + fading ring) just before
-the rocket flies through the cleared cell.
+steers up and down to hunt the asteroids, like the old retro shooters.
+Its movement is axis-aligned, like the classics: when it goes horizontal
+it ONLY goes horizontal, when it goes vertical it ONLY goes vertical -
+never diagonal. Turns are rounded so the flight is smooth, never jaggy.
+It flies right to a column, sweeps up or down through it, then flies on.
+When its nose is close to a rock (about 60px, never sniping from far
+away) it fires a bullet straight at it, and the rock bursts (white flash
++ fading ring) just before the rocket flies through the cleared cell.
 
 Each contribution day is a small grey asteroid (size by level 1-4); empty
 days are faint dots. Month labels sit above the columns (centred on each
@@ -19,7 +22,6 @@ Monochrome - no colour. Regenerates daily via
 Usage: python3 rocket_snake.py [--user USERNAME] [--out rocket-snake.svg]
 """
 import argparse
-import bisect
 import math
 import random
 import re
@@ -34,15 +36,14 @@ PITCH = CELL + GAP
 MARGIN_LEFT = 42   # room for weekday labels
 MARGIN_RIGHT = 12
 MARGIN_TOP = 26    # room for month labels
-ROCKET_SPEED = 90.0   # px per second, always flying right
-BULLET_SPEED = 500.0  # px per second, nose to rock
-FIRE_DIST = 120.0     # nose-to-asteroid path distance when firing
+ROCKET_SPEED = 110.0  # px per second, always flying right
+BULLET_SPEED = 400.0  # px per second, nose to rock
+FIRE_DIST = 60.0      # nose-to-asteroid path distance when firing (close!)
 NOSE_OFFSET = 26.0    # rocket nose ahead of its centre (scale 0.7)
 ROCKET_SCALE = 0.7
-SINE_AMP = 7.0        # extra up-down weave on the flight path
-SINE_PERIOD = 300.0
+CORNER_R = 8.0        # rounded-corner radius for smooth turns
 
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rocket-snake/5.0"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rocket-snake/6.0"}
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -112,7 +113,7 @@ def flash_anim(f, dur, peak="0.9"):
 def window_anim(f0, f1, dur):
     """Opacity 1 only while the bullet is flying, between f0 and f1."""
     # Ramp epsilon must stay smaller than the flight window itself,
-    # otherwise the keyTimes go out of order (short corner-cut flights).
+    # otherwise the keyTimes go out of order (very short flights).
     e = max(0.0002, min(0.002, (f1 - f0) / 3.0))
     values, keys = _deduped([(0.0, "0"), (f0, "0"), (f0 + e, "1"),
                              (f1, "1"), (f1 + e, "0"), (1.0, "0")])
@@ -120,20 +121,38 @@ def window_anim(f0, f1, dur):
             f'keyTimes="{keys}" dur="{dur:.1f}s" repeatCount="indefinite"/>')
 
 
-def catmull_rom(p0, p1, p2, p3, n=12):
-    """Sample a Catmull-Rom segment p1->p2 (t in (0, 1])."""
-    pts = []
-    for i in range(1, n + 1):
-        t = i / n
-        t2, t3 = t * t, t * t * t
-        x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t +
-                   (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 +
-                   (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3)
-        y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t +
-                   (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 +
-                   (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
-        pts.append((x, y))
-    return pts
+def rounded_path(pts, radius=CORNER_R):
+    """Axis-aligned polyline -> (svg path d with rounded corners,
+    dense polyline sampling the smoothed path for arc-length timing)."""
+    clean = [pts[0]]
+    for p in pts[1:]:
+        if math.hypot(p[0] - clean[-1][0], p[1] - clean[-1][1]) > 0.01:
+            clean.append(p)
+    pts = clean
+    d = f"M {pts[0][0]:.1f} {pts[0][1]:.1f}"
+    dense = [pts[0]]
+    for i in range(1, len(pts) - 1):
+        p_prev, p_cur, p_nxt = pts[i - 1], pts[i], pts[i + 1]
+        v1 = (p_cur[0] - p_prev[0], p_cur[1] - p_prev[1])
+        l1 = math.hypot(*v1) or 1.0
+        u1 = (v1[0] / l1, v1[1] / l1)
+        v2 = (p_nxt[0] - p_cur[0], p_nxt[1] - p_cur[1])
+        l2 = math.hypot(*v2) or 1.0
+        u2 = (v2[0] / l2, v2[1] / l2)
+        r = min(radius, l1 / 2, l2 / 2)
+        a = (p_cur[0] - u1[0] * r, p_cur[1] - u1[1] * r)
+        b = (p_cur[0] + u2[0] * r, p_cur[1] + u2[1] * r)
+        d += (f" L {a[0]:.1f} {a[1]:.1f} Q {p_cur[0]:.1f} {p_cur[1]:.1f} "
+              f"{b[0]:.1f} {b[1]:.1f}")
+        dense.append(a)
+        for j in range(1, 9):
+            t = j / 8
+            x = (1 - t) ** 2 * a[0] + 2 * (1 - t) * t * p_cur[0] + t * t * b[0]
+            y = (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * p_cur[1] + t * t * b[1]
+            dense.append((x, y))
+    d += f" L {pts[-1][0]:.1f} {pts[-1][1]:.1f}"
+    dense.append(pts[-1])
+    return d, dense
 
 
 def build(user, out_path):
@@ -148,49 +167,35 @@ def build(user, out_path):
     def cy(row):
         return MARGIN_TOP + row * PITCH + CELL / 2
 
-    # Flight path: one control point per column. Columns with asteroids
-    # pull the rocket to their height; empty columns interpolate, so the
-    # rocket weaves up and down as it flies right. A gentle sine keeps it
-    # moving even across long empty stretches.
-    targets = {}
-    for col in range(ncols):
-        rows = [r for (c, r), (_, lv) in cells.items()
-                if c == col and lv > 0]
-        if rows:
-            targets[col] = sum(cy(r) for r in rows) / len(rows)
+    # Flight plan, axis-aligned only: fly right to a column, sweep up or
+    # down through it, fly on. Within a column the sweep goes to the
+    # nearer extreme first, then the far one, so every asteroid in the
+    # column is passed. Never diagonal.
+    asteroid_cols = sorted({c for (c, _), (_, lv) in cells.items()
+                            if lv > 0})
+    first_row = min(r for (c, r), (_, lv) in cells.items()
+                    if c == asteroid_cols[0] and lv > 0)
+    pts = [(cx(0) - 40, cy(first_row))]
+    cur_y = cy(first_row)
+    for col in asteroid_cols:
+        rows = sorted(r for (c, r), (_, lv) in cells.items()
+                      if c == col and lv > 0)
+        lo, hi = rows[0], rows[-1]
+        pts.append((cx(col), cur_y))
+        cur_y = cy(lo) if abs(cur_y - cy(lo)) <= abs(cur_y - cy(hi)) else cy(hi)
+        pts.append((cx(col), cur_y))
+        other = cy(hi) if cur_y == cy(lo) else cy(lo)
+        if other != cur_y:
+            pts.append((cx(col), other))
+            cur_y = other
+    pts.append((cx(ncols - 1) + 40, cur_y))
 
-    def target_y(col):
-        if col in targets:
-            return targets[col]
-        prev = max([c for c in targets if c < col], default=None)
-        nxt = min([c for c in targets if c > col], default=None)
-        if prev is None:
-            return targets[nxt]
-        if nxt is None:
-            return targets[prev]
-        t = (col - prev) / (nxt - prev)
-        return targets[prev] * (1 - t) + targets[nxt] * t
-
-    ctrl = []
-    for col in range(ncols):
-        x = cx(col)
-        y = target_y(col) + SINE_AMP * math.sin(2 * math.pi * x / SINE_PERIOD)
-        ctrl.append((x, y))
-
-    path_pts = [ctrl[0]]
-    for i in range(len(ctrl) - 1):
-        p0 = ctrl[i - 1] if i > 0 else ctrl[0]
-        p1, p2 = ctrl[i], ctrl[i + 1]
-        p3 = ctrl[i + 2] if i + 2 < len(ctrl) else ctrl[-1]
-        path_pts += catmull_rom(p0, p1, p2, p3)
-    path_d = "M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in path_pts)
-
+    path_d, path_pts = rounded_path(pts)
     dists = [0.0]
     for (x0, y0), (x1, y1) in zip(path_pts, path_pts[1:]):
         dists.append(dists[-1] + math.hypot(x1 - x0, y1 - y0))
     total = dists[-1]
     dur = total / ROCKET_SPEED
-    xs = [x for x, _ in path_pts]
 
     def point_at(s):
         """Position + unit direction at arc length s along the path."""
@@ -205,6 +210,15 @@ def build(user, out_path):
         norm = math.hypot(dx, dy) or 1.0
         return (x0 + dx * t, y0 + dy * t, dx / norm, dy / norm)
 
+    def nearest_s(x, y):
+        """Arc length of the path point closest to (x, y)."""
+        best_i, best_d = 0, float("inf")
+        for i, (px, py) in enumerate(path_pts):
+            dd = (px - x) ** 2 + (py - y) ** 2
+            if dd < best_d:
+                best_d, best_i = dd, i
+        return dists[best_i]
+
     # One bullet per asteroid: fired when the nose is FIRE_DIST away
     # along the flight path, arriving just before the rocket flies past.
     bullets = []   # (nose_xy, rock_xy, f_fire, f_blast)
@@ -213,9 +227,7 @@ def build(user, out_path):
         if level == 0:
             continue
         x, y = cx(col), cy(row)
-        idx = bisect.bisect_left(xs, x)
-        idx = clamp(idx, 0, len(dists) - 1)
-        s_ast = dists[idx]
+        s_ast = nearest_s(x, y)
         t_fire = max(0.05, (s_ast - FIRE_DIST - NOSE_OFFSET) / ROCKET_SPEED)
         px, py, dx, dy = point_at(ROCKET_SPEED * t_fire)
         nose = (px + dx * NOSE_OFFSET, py + dy * NOSE_OFFSET)
@@ -305,7 +317,7 @@ def build(user, out_path):
                  f'fill="#ffffff"/><circle r="3" fill="#ffffff" '
                  f'opacity="0.85"/></g></g>')
 
-    # Rocket flying right, steering up and down along the flight path.
+    # Rocket flying the axis-aligned flight plan, turning with the path.
     p.append(f'''<g><animateMotion dur="{dur:.1f}s" repeatCount="indefinite" rotate="auto" path="{path_d}"/>
 <g transform="scale({ROCKET_SCALE})">
 <path d="M -30 -4 L -52 0 L -30 4 Z" fill="#e5e7eb"><animate attributeName="opacity" values="0.4;1;0.4" dur="0.35s" repeatCount="indefinite"/></path>
