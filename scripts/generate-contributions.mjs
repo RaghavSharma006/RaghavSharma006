@@ -71,7 +71,7 @@ const jobs = [
   {
     theme: 'singularity',
     out: join('themes', 'singularity', 'contributions.svg'),
-    options: { theme: 'singularity', username: user, mode: 'dark', speed: 1, bg: '#07060a', ink: '#f5efe4', muted: '#9a8f7a' },
+    options: { theme: 'singularity', username: user, mode: 'dark', speed: 1, bg: '#07060a', ink: '#e8ecf2', muted: '#8a94a6' },
   },
 ];
 for (const job of jobs) {
