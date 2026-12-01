@@ -77,3 +77,11 @@
 </p>
 
 <p align="center"><sub>249 contributions on 23 active days, spiralling into the well</sub></p>
+
+## 🚀 Rocket vs. Asteroids
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/rocket-snake.svg" width="100%" alt="Rocket blasting through my contribution asteroids" />
+</p>
+
+<p align="center"><sub>Every asteroid is a day I committed — months on top, weekdays on the left. The rocket keeps flying right, steering up and down to blast them all.</sub></p>
