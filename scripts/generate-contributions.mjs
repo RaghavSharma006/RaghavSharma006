@@ -66,7 +66,7 @@ const jobs = [
   {
     theme: 'garden',
     out: join('themes', 'flower', 'contributions.svg'),
-    options: { theme: 'garden', username: user, mode: 'light', speed: 1, bg: '#faf6ef', ink: '#3a4436', muted: '#6b7a63' },
+    options: { theme: 'garden', username: user, mode: 'dark', speed: 1, bg: '#101d30', ink: '#e8ecf2', muted: '#6b8cae' },
   },
   {
     theme: 'singularity',
