@@ -65,6 +65,7 @@
 <text x="911.0" y="17" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#d1d5db">Sep</text>
 <text x="995.0" y="17" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#d1d5db">Oct</text>
 <text x="1100.0" y="17" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#d1d5db">Nov</text>
+<text x="1142.0" y="17" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#d1d5db">Dec</text>
 <text x="36" y="38.0" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#d1d5db">Sun</text>
 <text x="36" y="59.0" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#d1d5db">Mon</text>
 <text x="36" y="80.0" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#d1d5db">Tue</text>
@@ -482,7 +483,8 @@
 <g opacity="1"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.9181;0.9221;1" dur="17.6s" repeatCount="indefinite"/><circle cx="1142.0" cy="55.0" r="9.0" fill="#6b7280"/><circle cx="1139.3" cy="52.8" r="2.5" fill="#4b5563"/><circle cx="1145.2" cy="57.7" r="1.8" fill="#4b5563"/><circle cx="1142.9" cy="50.5" r="1.3" fill="#9ca3af"/></g>
 <circle cx="1142.0" cy="55.0" r="14.0" fill="#ffffff" opacity="0"><animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="0.0000;0.9121;0.9181;0.9301;1.0000" dur="17.6s" repeatCount="indefinite"/></circle>
 <circle cx="1142.0" cy="55.0" r="18.0" fill="none" stroke="#e5e7eb" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;0;0.7;0;0" keyTimes="0.0000;0.9121;0.9181;0.9301;1.0000" dur="17.6s" repeatCount="indefinite"/></circle>
-<circle cx="1142.0" cy="55.0" r="11.5" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+<circle cx="1142.0" cy="76.0" r="1.6" fill="#262626"/>
+<circle cx="1142.0" cy="76.0" r="11.5" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
 <g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.0000;0.0287;0.0487;1.0000" dur="17.6s" repeatCount="indefinite"/><g><animateMotion dur="17.6s" repeatCount="indefinite" calcMode="linear" path="M 92.0 34.0 L 104.0 34.0" keyPoints="0;0;1;1" keyTimes="0.0000;0.0287;0.0487;1.0000"/><circle r="1.7" fill="#e5e7eb"/></g></g>
 <g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.0000;0.0287;0.0487;1.0000" dur="17.6s" repeatCount="indefinite"/><g><animateMotion dur="17.6s" repeatCount="indefinite" calcMode="linear" path="M 92.0 34.0 L 84.5 47.0" keyPoints="0;0;1;1" keyTimes="0.0000;0.0287;0.0487;1.0000"/><circle r="1.7" fill="#e5e7eb"/></g></g>
 <g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.0000;0.0287;0.0487;1.0000" dur="17.6s" repeatCount="indefinite"/><g><animateMotion dur="17.6s" repeatCount="indefinite" calcMode="linear" path="M 92.0 34.0 L 83.0 18.4" keyPoints="0;0;1;1" keyTimes="0.0000;0.0287;0.0487;1.0000"/><circle r="1.7" fill="#e5e7eb"/></g></g>
