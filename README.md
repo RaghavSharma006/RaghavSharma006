@@ -1,11 +1,12 @@
-<!-- theme: singularity -->
+<!-- theme: flower -->
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/starfield-banner.svg" width="100%" alt="Raghav Sharma — starfield banner" />
+  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/themes/flower/banner.svg" width="100%" alt="Garden banner — sage stems and dusty-pink blooms on cream paper" />
 </p>
 
 <h1 align="center">Raghav Sharma</h1>
 
-<p align="center">B.E. Computer Science, building software in public</p>
+<p align="center">A garden of small projects, kept daily</p>
 
 ### 🌌 Developer | Tech Explorer
 
@@ -16,8 +17,6 @@
 - 🏨 **CasaFlow** — hotel operations platform, live at [casaflow.tech](https://casaflow.tech)
 - 🖼️ **Lumaire** — firmware + Flutter app for Spectra 6 E-Ink photo frames
 - 📫 **Email:** raghav007ff@gmail.com
-
-<p align="center"><sub>field notes — Boli Khata, round 2 of HackOS × Wispr Flow · 227 contributions on the calendar below</sub></p>
 
 ## 🌐 Connect with Me
 
@@ -35,7 +34,7 @@
 | **[NeuralCore](https://github.com/RaghavSharma006/NeuralCore)** | Neural network framework from scratch in Core Java |
 | **[MandelBrot](https://github.com/RaghavSharma006/MandelBrot)** | Interactive Mandelbrot & Julia set explorer — live at [fractal.ravero.in](https://fractal.ravero.in) |
 | **[PolyCrypt](https://github.com/RaghavSharma006/PolyCrypt)** | Multi-key encryption web app using Lagrange interpolation |
-| **[CommitVerse](https://github.com/RaghavSharma006/CommitVerse)** | Turns the contribution calendar into animated SVG worlds — this profile's Garden and Singularity animations come from it |
+| **[CommitVerse](https://github.com/RaghavSharma006/CommitVerse)** | Turns the contribution calendar into animated SVG worlds |
 
 ⭐ If you like what I build, star a repo — it costs nothing and it genuinely helps my work get seen.
 
@@ -52,12 +51,12 @@
 ## 📊 GitHub Insights
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=RaghavSharma006&show_icons=true&hide_border=true&title_color=6b8cae&icon_color=e8ecf2&text_color=8a94a6&bg_color=07060a" alt="GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaghavSharma006&layout=compact&hide_border=true&title_color=6b8cae&text_color=8a94a6&bg_color=07060a" alt="Top Languages" />
+  <img src="https://github-readme-stats.vercel.app/api?username=RaghavSharma006&show_icons=true&hide_border=true&bg_color=faf6ef&title_color=5f8a52&icon_color=c98a9b&text_color=3a4436" alt="GitHub stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaghavSharma006&layout=compact&hide_border=true&bg_color=faf6ef&title_color=5f8a52&text_color=3a4436" alt="Top languages" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=RaghavSharma006&hide_border=true&background=07060a&border=07060a&stroke=6b8cae&ring=6b8cae&fire=6b8cae&currStreakNum=e8ecf2&sideNums=8a94a6&currStreakLabel=e8ecf2&sideLabels=8a94a6&dates=8a94a6" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=RaghavSharma006&hide_border=true&background=faf6ef&border=faf6ef&stroke=5f8a52&ring=5f8a52&fire=c98a9b&currStreakNum=3a4436&sideNums=6b7a63&currStreakLabel=5f8a52&sideLabels=6b7a63&dates=6b7a63" alt="GitHub streak" />
 </p>
 
 <p align="center">
@@ -70,13 +69,13 @@
   <img src="https://komarev.com/ghpvc/?username=RaghavSharma006&color=brightgreen" alt="Profile Views" />
 </p>
 
-## Singularity
+## Garden
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/themes/singularity/contributions.svg" width="100%" alt="Singularity — contribution particles spiral into a gravitational well" />
+  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/themes/flower/contributions.svg" width="100%" alt="Garden — flowers bloom on the days I committed" />
 </p>
 
-<p align="center"><sub>227 contributions on 22 active days, spiralling into the well</sub></p>
+<p align="center">Every bloom is a day I committed, grown from <a href="https://github.com/RaghavSharma006/CommitVerse">CommitVerse</a></p>
 
 ## 🚀 Rocket vs. Asteroids
 
