@@ -5,7 +5,7 @@ export const THEMES = {
   knight: {name:'Commit Knight',tag:'ADVENTURE',desc:'A pixel knight pauses before each sword strike, clearing enemies made from groups of actual contribution days.',accent:'#edbaff',palette:['#261e38','#43305c','#694b9a','#a17ed4','#e9baff'],duration:39},
   miner: {name:'Strip Mine',tag:'ADVENTURE',desc:'Mine a tunnel, plant TNT, retreat for the blast, then return to physically collect the revealed contribution ores.',accent:'#69d9ff',palette:['#41474d','#bd8d64','#e7bc50','#62d8e9','#7bf3b9'],duration:38},
   factory: {name:'Robot Logistics',tag:'WORLD',desc:'Eleven tiny robots fetch real contribution packages, load working elevators, and send them down to their depots.',accent:'#f1cb79',palette:['#27313b','#9b7853','#c7a052','#e6b865','#ffdf8c'],duration:34},
-  garden: {name:'Commit Garden',tag:'WORLD',desc:'Flowers bloom in scattered waves while fireflies drift through the garden.',accent:'#6b8cae',palette:['#101d30','#1d2f47','#2c4a6a','#6b8cae','#c0c8d4'],duration:25},
+  garden: {name:'Commit Garden',tag:'WORLD',desc:'Flowers bloom in scattered waves while fireflies drift through the garden.',accent:'#f7b6ce',palette:['#24322e','#365c43','#4b9963','#7fce8e','#f6b6ce'],duration:25},
   singularity: {name:'Singularity',tag:'OBSERVATORY',desc:'Contribution particles spiral into a gravitational well and re-form.',accent:'#6b8cae',palette:['#101a29','#2c3a4d','#4a6a8a','#8a9ab1','#c0c8d4'],duration:22},
 };
 const W=980,H=222,X=31,Y=50,P=17,S=15,COLS=53,ROWS=7;
@@ -77,7 +77,7 @@ function singularityPro(grid,t,dur){
 
 
 function baseGrid(grid,t,dur,kind,light){return grid.filter(c=>!c.future).map(c=>{const tile=rect(X+c.col*P,Y+c.row*P,S,S,t.palette[c.level],'rx="2"');return kind==='singularity'&&c.level?'<g>'+tile+fade(phase(c),dur)+'</g>':tile;}).join('');}
-function garden(grid,t,dur){return grid.filter(c=>c.level).map(c=>{const x=cx(c),y=cy(c),h=4+c.level*1.7,f=phase(c);const color=c.level===4?'#c0c8d4':c.level===3?'#a8c8e8':'#8fb4d4';return `<g transform="translate(${x} ${y+5})"><g>${anim('opacity','0;0;1;1;0',`0;${round(f)};${round(f+.065)};.96;1`,dur)}<animateTransform attributeName="transform" type="scale" values="0.1 0.1;0.1 0.1;1 1;1 1;0.1 0.1" keyTimes="0;${round(f)};${round(f+.065)};.96;1" dur="${dur}s" repeatCount="indefinite"/><path d="M0 0V-${h}M0 -3q-5 -5-6 -2q2 5 6 3M0 -4q5 -5 6 -2q-2 5 -6 3" stroke="#8fb4d4" fill="#4a6a8a" stroke-width=".85"/>${c.level>=3?Array.from({length:5},(_,i)=>circle(round(Math.cos(i*2*Math.PI/5)*3),round(-h+Math.sin(i*2*Math.PI/5)*3),2.3,color)).join('')+circle(0,-h,1.7,'#ffe9a8'):circle(0,-h,2.1,color)}</g></g>`;}).join('');}
+function garden(grid,t,dur){return grid.filter(c=>c.level).map(c=>{const x=cx(c),y=cy(c),h=4+c.level*1.7,f=phase(c);const color=c.level===4?'#f5b3d0':c.level===3?'#c3edac':'#81d893';return `<g transform="translate(${x} ${y+5})"><g>${anim('opacity','0;0;1;1;0',`0;${round(f)};${round(f+.065)};.96;1`,dur)}<animateTransform attributeName="transform" type="scale" values="0.1 0.1;0.1 0.1;1 1;1 1;0.1 0.1" keyTimes="0;${round(f)};${round(f+.065)};.96;1" dur="${dur}s" repeatCount="indefinite"/><path d="M0 0V-${h}M0 -3q-5 -5-6 -2q2 5 6 3M0 -4q5 -5 6 -2q-2 5 -6 3" stroke="#7ece90" fill="#55a96d" stroke-width=".85"/>${c.level>=3?Array.from({length:5},(_,i)=>circle(round(Math.cos(i*2*Math.PI/5)*3),round(-h+Math.sin(i*2*Math.PI/5)*3),2.3,color)).join('')+circle(0,-h,1.7,'#ffe1a2'):circle(0,-h,2.1,color)}</g></g>`;}).join('');}
 
 const sec=v=>Number(v.toFixed(6));
 const at=(s,d)=>sec(clamp(s/d,0,1));
