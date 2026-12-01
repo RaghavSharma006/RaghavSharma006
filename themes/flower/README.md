@@ -76,3 +76,11 @@
 </p>
 
 <p align="center">Every bloom is a day I committed, grown from <a href="https://github.com/RaghavSharma006/CommitVerse">CommitVerse</a></p>
+
+## 🚀 Rocket vs. Asteroids
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/rocket-snake.svg" width="100%" alt="Rocket blasting through my contribution asteroids" />
+</p>
+
+<p align="center"><sub>Every asteroid is a day I committed — months on top, weekdays on the left. The rocket keeps flying right, steering up and down to blast them all.</sub></p>
