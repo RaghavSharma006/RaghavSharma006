@@ -1,7 +1,7 @@
 <!-- theme: flower -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/themes/flower/banner.svg" width="100%" alt="Midnight blue garden banner" />
+  <img src="https://raw.githubusercontent.com/RaghavSharma006/RaghavSharma006/main/themes/flower/banner.svg" width="100%" alt="Commit Garden banner" />
 </p>
 
 <h1 align="center">Raghav Sharma</h1>
@@ -51,12 +51,12 @@
 ## 📊 GitHub Insights
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=RaghavSharma006&show_icons=true&hide_border=true&bg_color=101d30&title_color=6b8cae&icon_color=c0c8d4&text_color=8a94a6" alt="GitHub stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaghavSharma006&layout=compact&hide_border=true&bg_color=101d30&title_color=6b8cae&text_color=8a94a6" alt="Top languages" />
+  <img src="https://github-readme-stats.vercel.app/api?username=RaghavSharma006&show_icons=true&hide_border=true&bg_color=24322e&title_color=f6b6ce&icon_color=7fce8e&text_color=e8eef7" alt="GitHub stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaghavSharma006&layout=compact&hide_border=true&bg_color=24322e&title_color=f6b6ce&text_color=e8eef7" alt="Top languages" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=RaghavSharma006&hide_border=true&background=101d30&border=101d30&stroke=6b8cae&ring=6b8cae&fire=c0c8d4&currStreakNum=e8ecf2&sideNums=8a94a6&currStreakLabel=6b8cae&sideLabels=8a94a6&dates=8a94a6" alt="GitHub streak" />
+  <img src="https://streak-stats.demolab.com?user=RaghavSharma006&hide_border=true&background=24322e&border=24322e&stroke=7fce8e&ring=f6b6ce&fire=f6b6ce&currStreakNum=e8eef7&sideNums=8a9ab1&currStreakLabel=7fce8e&sideLabels=8a9ab1&dates=8a9ab1" alt="GitHub streak" />
 </p>
 
 <p align="center">
