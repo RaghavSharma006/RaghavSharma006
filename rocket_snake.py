@@ -480,7 +480,7 @@ def build(user, out_path):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--user", default="RaghavSharma006")
+    ap.add_argument("--user", default="RaveroCreates")
     ap.add_argument("--out", default="rocket-snake.svg")
     args = ap.parse_args()
     try:
