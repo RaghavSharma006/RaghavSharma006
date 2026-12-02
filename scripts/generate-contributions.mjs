@@ -25,7 +25,7 @@ if (o.help) {
   console.log('node scripts/generate-contributions.mjs [--username NAME] [--data file.json]');
   process.exit(0);
 }
-const user = o.username || process.env.GITHUB_REPOSITORY_OWNER || 'RaghavSharma006';
+const user = o.username || process.env.GITHUB_REPOSITORY_OWNER || 'RaveroCreates';
 const token = process.env.CONTRIBUTION_TOKEN || process.env.GITHUB_TOKEN;
 
 async function load() {
