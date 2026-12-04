@@ -1,11 +1,12 @@
-<!-- theme: singularity -->
+<!-- theme: flower -->
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RaveroCreates/RaveroCreates/main/starfield-banner.svg" width="100%" alt="Ravero — starfield banner" />
+  <img src="https://raw.githubusercontent.com/RaveroCreates/RaveroCreates/main/themes/flower/banner.svg" width="100%" alt="Commit Garden banner" />
 </p>
 
 <h1 align="center">Ravero</h1>
 
-<p align="center">B.E. Computer Science, building software in public</p>
+<p align="center">A garden of small projects, kept daily</p>
 
 ### 🌌 Developer | Tech Explorer
 
@@ -16,8 +17,6 @@
 - 🏨 **CasaFlow** — hotel operations platform, live at [casaflow.tech](https://casaflow.tech)
 - 🖼️ **Lumaire** — firmware + Flutter app for Spectra 6 E-Ink photo frames
 - 📫 **Email:** raghav007ff@gmail.com
-
-<p align="center"><sub>field notes — Boli Khata, round 2 of HackOS × Wispr Flow · 227 contributions on the calendar below</sub></p>
 
 ## 🌐 Connect with Me
 
@@ -35,7 +34,7 @@
 | **[NeuralCore](https://github.com/RaveroCreates/NeuralCore)** | Neural network framework from scratch in Core Java |
 | **[MandelBrot](https://github.com/RaveroCreates/MandelBrot)** | Interactive Mandelbrot & Julia set explorer — live at [fractal.ravero.in](https://fractal.ravero.in) |
 | **[PolyCrypt](https://github.com/RaveroCreates/PolyCrypt)** | Multi-key encryption web app using Lagrange interpolation |
-| **[CommitVerse](https://github.com/RaveroCreates/CommitVerse)** | Turns the contribution calendar into animated SVG worlds — this profile's Garden and Singularity animations come from it |
+| **[CommitVerse](https://github.com/RaveroCreates/CommitVerse)** | Turns the contribution calendar into animated SVG worlds |
 
 ⭐ If you like what I build, star a repo — it costs nothing and it genuinely helps my work get seen.
 
@@ -52,12 +51,12 @@
 ## 📊 GitHub Insights
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=RaveroCreates&show_icons=true&hide_border=true&title_color=6b8cae&icon_color=e8ecf2&text_color=8a94a6&bg_color=07060a" alt="GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaveroCreates&layout=compact&hide_border=true&title_color=6b8cae&text_color=8a94a6&bg_color=07060a" alt="Top Languages" />
+  <img src="https://github-readme-stats.vercel.app/api?username=RaveroCreates&show_icons=true&hide_border=true&bg_color=24322e&title_color=f6b6ce&icon_color=7fce8e&text_color=e8eef7" alt="GitHub stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RaveroCreates&layout=compact&hide_border=true&bg_color=24322e&title_color=f6b6ce&text_color=e8eef7" alt="Top languages" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=RaveroCreates&hide_border=true&background=07060a&border=07060a&stroke=6b8cae&ring=6b8cae&fire=6b8cae&currStreakNum=e8ecf2&sideNums=8a94a6&currStreakLabel=e8ecf2&sideLabels=8a94a6&dates=8a94a6" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=RaveroCreates&hide_border=true&background=24322e&border=24322e&stroke=7fce8e&ring=f6b6ce&fire=f6b6ce&currStreakNum=e8eef7&sideNums=8a9ab1&currStreakLabel=7fce8e&sideLabels=8a9ab1&dates=8a9ab1" alt="GitHub streak" />
 </p>
 
 <p align="center">
@@ -70,13 +69,13 @@
   <img src="https://komarev.com/ghpvc/?username=RaveroCreates&color=brightgreen" alt="Profile Views" />
 </p>
 
-## Singularity
+## Garden
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RaveroCreates/RaveroCreates/main/themes/singularity/contributions.svg" width="100%" alt="Singularity — contribution particles spiral into a gravitational well" />
+  <img src="https://raw.githubusercontent.com/RaveroCreates/RaveroCreates/main/themes/flower/contributions.svg" width="100%" alt="Garden — flowers bloom on the days I committed" />
 </p>
 
-<p align="center"><sub>249 contributions on 23 active days, spiralling into the well</sub></p>
+<p align="center">Every bloom is a day I committed, grown from <a href="https://github.com/RaveroCreates/CommitVerse">CommitVerse</a></p>
 
 ## 🚀 Rocket vs. Asteroids
 
